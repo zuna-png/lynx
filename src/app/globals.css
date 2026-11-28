@@ -1,0 +1,54 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply bg-alba text-grafito;
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply text-[17px] leading-relaxed;
+  }
+  h1, h2, h3 {
+    @apply font-display text-balance;
+  }
+  :focus-visible {
+    @apply outline outline-2 outline-offset-2 outline-quirofano;
+  }
+  ::selection {
+    @apply bg-bruma text-grafito;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Corte técnico del Hero: una sola línea continua, sin juntas.
+   Es la única animación automática del sitio: la línea se traza,
+   luego aparece el relleno y al final las cotas.
+--------------------------------------------------------------------------- */
+.corte-linea {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: trazar 2.6s cubic-bezier(0.65, 0, 0.35, 1) 0.2s forwards;
+}
+.corte-relleno {
+  opacity: 0;
+  animation: aparecer 0.9s ease-out 2.5s forwards;
+}
+.corte-cota {
+  opacity: 0;
+  animation: aparecer 0.6s ease-out 3s forwards;
+}
+
+@keyframes trazar {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes aparecer {
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .corte-linea { animation: none; stroke-dashoffset: 0; }
+  .corte-relleno, .corte-cota { animation: none; opacity: 1; }
+}
