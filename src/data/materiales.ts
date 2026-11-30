@@ -32,6 +32,45 @@ export const CUSTOM = {
   ejemplo: true,
 };
 
+export type Tono = "Blancos" | "Grises" | "Beige y arena" | "Oscuros" | "Color" | "Translúcidos";
+export const TONOS: Tono[] = ["Blancos", "Grises", "Beige y arena", "Oscuros", "Color", "Translúcidos"];
+
+export type ColorCatalogo = { nombre: string; marca: string; hex: string; tono: Tono; termoformable: boolean };
+
+/**
+ * Catálogo para el explorador de color.
+ * ⚠ DE EJEMPLO: nombres inventados. Sustituir por el catálogo real de cada marca.
+ */
+export const CATALOGO: { ejemplo: boolean; colores: ColorCatalogo[] } = {
+  ejemplo: true,
+  colores: [
+    { nombre: "Blanco Ártico", marca: "Corian", hex: "#F7F7F5", tono: "Blancos", termoformable: true },
+    { nombre: "Blanco Nube", marca: "HI-MACS", hex: "#F2F1EC", tono: "Blancos", termoformable: true },
+    { nombre: "Blanco Puro", marca: "Krion", hex: "#FAFAFA", tono: "Blancos", termoformable: true },
+    { nombre: "Marfil", marca: "Gibraltar", hex: "#EFE9DC", tono: "Blancos", termoformable: true },
+    { nombre: "Blanco Granito", marca: "Formica", hex: "#EDEDEA", tono: "Blancos", termoformable: false },
+    { nombre: "Gris Niebla", marca: "Corian", hex: "#D9DCDC", tono: "Grises", termoformable: true },
+    { nombre: "Gris Cemento", marca: "HI-MACS", hex: "#A9ABA8", tono: "Grises", termoformable: true },
+    { nombre: "Gris Acero", marca: "Krion", hex: "#7E8487", tono: "Grises", termoformable: true },
+    { nombre: "Gris Piedra", marca: "Gibraltar", hex: "#B8B4AC", tono: "Grises", termoformable: false },
+    { nombre: "Arena Fina", marca: "Corian", hex: "#DCCFB9", tono: "Beige y arena", termoformable: true },
+    { nombre: "Lino", marca: "HI-MACS", hex: "#E3D9C6", tono: "Beige y arena", termoformable: true },
+    { nombre: "Travertino", marca: "Krion", hex: "#CDBA9C", tono: "Beige y arena", termoformable: false },
+    { nombre: "Duna", marca: "Formica", hex: "#C9B08B", tono: "Beige y arena", termoformable: true },
+    { nombre: "Grafito Mate", marca: "Corian", hex: "#3E4245", tono: "Oscuros", termoformable: true },
+    { nombre: "Noche", marca: "HI-MACS", hex: "#1F2124", tono: "Oscuros", termoformable: true },
+    { nombre: "Basalto", marca: "Krion", hex: "#2E3033", tono: "Oscuros", termoformable: false },
+    { nombre: "Café Tostado", marca: "Gibraltar", hex: "#5A4636", tono: "Oscuros", termoformable: true },
+    { nombre: "Azul Quirúrgico", marca: "Corian", hex: "#5C8C99", tono: "Color", termoformable: true },
+    { nombre: "Verde Salvia", marca: "HI-MACS", hex: "#9DB09A", tono: "Color", termoformable: true },
+    { nombre: "Terracota", marca: "Krion", hex: "#B8735A", tono: "Color", termoformable: true },
+    { nombre: "Amarillo Ocre", marca: "Formica", hex: "#D6B25E", tono: "Color", termoformable: true },
+    { nombre: "Hielo Translúcido", marca: "HI-MACS", hex: "#E8F0F2", tono: "Translúcidos", termoformable: true },
+    { nombre: "Ámbar Translúcido", marca: "Corian", hex: "#F0D9B0", tono: "Translúcidos", termoformable: true },
+    { nombre: "Ópalo", marca: "Krion", hex: "#EEF0EE", tono: "Translúcidos", termoformable: true },
+  ],
+};
+
 export const MARCAS = [
   { nombre: "Corian", texto: "La superficie sólida original de DuPont. Amplio catálogo y termoformado de alta precisión." },
   { nombre: "HI-MACS", texto: "Superficie de LX Hausys con colores translúcidos para piezas retroiluminadas." },

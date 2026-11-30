@@ -47,15 +47,18 @@ export function FotoPendiente({
   descripcion,
   className = "",
   tono = "#DCE3E6",
+  video = false,
 }: {
   descripcion: string;
   className?: string;
   tono?: string;
+  video?: boolean;
 }) {
+  const tipo = video ? "Video pendiente" : "Foto pendiente";
   return (
     <div
       role="img"
-      aria-label={`Foto pendiente: ${descripcion}`}
+      aria-label={`${tipo}: ${descripcion}`}
       className={`relative overflow-hidden rounded-[1.25rem] ${className}`}
       style={{ background: `linear-gradient(150deg, ${tono} 0%, #F7F9FA 55%, ${tono} 100%)` }}
     >
@@ -63,7 +66,12 @@ export function FotoPendiente({
       <svg viewBox="0 0 200 120" preserveAspectRatio="none" className="absolute inset-0 h-full w-full" aria-hidden>
         <path d="M0 95 H70 C90 95 88 40 120 40 H200" fill="none" stroke="#0E5C66" strokeOpacity="0.14" strokeWidth="1.2" />
       </svg>
-      <p className="absolute left-4 bottom-3 right-4 text-[13px] text-grafito-suave">Foto pendiente: {descripcion}</p>
+      {video && (
+        <span aria-hidden className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex h-16 w-16 items-center justify-center rounded-full bg-blanco/90 text-quirofano shadow-sm">
+          <svg viewBox="0 0 24 24" className="h-6 w-6 translate-x-0.5" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+        </span>
+      )}
+      <p className="absolute left-4 bottom-3 right-4 text-[13px] text-grafito-suave">{tipo}: {descripcion}</p>
     </div>
   );
 }

@@ -15,6 +15,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "proyectos",
     // Los proyectos de ejemplo no se indexan.
     ...PROYECTOS.filter((p) => !p.ejemplo).map((p) => `proyectos/${p.slug}`),
+    "taller",
+    "distribuidores",
+    "recursos",
+    "nosotros",
     "contacto",
     ...Object.keys(PAGINAS),
   ];

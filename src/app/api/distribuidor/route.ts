@@ -1,0 +1,43 @@
+import { NextResponse } from "next/server";
+import { crearLeadBitrix } from "@/lib/bitrix";
+import { validarDistribuidor, type SolicitudDistribuidor } from "@/lib/distribuidor";
+
+// Solicitudes para ser distribuidor: van a la Dirección Comercial, no a un distribuidor.
+// TODO antes de producción: Cloudflare Turnstile + límite de envíos por IP.
+
+export async function POST(req: Request) {
+  let s: SolicitudDistribuidor;
+  try {
+    s = (await req.json()) as SolicitudDistribuidor;
+  } catch {
+    return NextResponse.json({ ok: false, error: "Solicitud inválida." }, { status: 400 });
+  }
+  if (s.sitio) return NextResponse.json({ ok: true });
+
+  const errores = validarDistribuidor(s);
+  if (Object.keys(errores).length) return NextResponse.json({ ok: false, errores }, { status: 422 });
+
+  try {
+    await crearLeadBitrix(
+      {
+        TITLE: `Web LYNX: quiere ser distribuidor, ${s.ciudad}, ${s.estado}`,
+        NAME: s.nombre,
+        COMPANY_TITLE: s.empresa,
+        EMAIL: [{ VALUE: s.email, VALUE_TYPE: "WORK" }],
+        PHONE: [{ VALUE: s.telefono, VALUE_TYPE: "WORK" }],
+        SOURCE_DESCRIPTION: "lynxsurfaces.com, formulario Sea distribuidor",
+        COMMENTS: [`Giro: ${s.giro}`, `Zona: ${s.ciudad}, ${s.estado}`, s.mensaje && `Mensaje: ${s.mensaje}`]
+          .filter(Boolean)
+          .join("\n"),
+      },
+      "distribuidor",
+    );
+  } catch (err) {
+    console.error("[distribuidor]", err);
+    return NextResponse.json(
+      { ok: false, error: "No pudimos registrar su solicitud. Intente de nuevo o escríbanos por WhatsApp." },
+      { status: 502 },
+    );
+  }
+  return NextResponse.json({ ok: true });
+}

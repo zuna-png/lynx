@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Contenedor, CtaCierre, Ejemplo, TituloSeccion } from "@/components/ui";
+import ExploradorColor from "@/components/ExploradorColor";
 import { CONTRACT, CUSTOM, MARCAS } from "@/data/materiales";
 
 export const metadata: Metadata = {
@@ -41,12 +42,9 @@ export default function Materiales() {
       <section aria-labelledby="custom" className="mt-24">
         <Contenedor>
           <TituloSeccion id="custom" intro={CUSTOM.resumen}>{CUSTOM.titulo}</TituloSeccion>
-          {CUSTOM.ejemplo && <Ejemplo className="mt-6" />}
-          <ul className="mt-10 grid grid-cols-6 gap-2 sm:grid-cols-8 lg:grid-cols-12" aria-label="Muestra de la variedad de colores">
-            {CUSTOM.muestra.map((hex) => (
-              <li key={hex} className="aspect-square rounded-xl ring-1 ring-grafito/10" style={{ background: hex }} />
-            ))}
-          </ul>
+          <div className="mt-10">
+            <ExploradorColor />
+          </div>
           <p className="mt-6 text-grafito-suave max-w-[40rem]">
             El catálogo completo depende de la marca. Su distribuidor le entrega muestras físicas de los colores que
             esté considerando.

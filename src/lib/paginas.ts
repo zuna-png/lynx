@@ -5,24 +5,6 @@
 export type PaginaProvisional = { titulo: string; intro: string };
 
 export const PAGINAS: Record<string, PaginaProvisional> = {
-  taller: {
-    titulo: "Taller e instalación",
-    intro:
-      "Del corte al termoformado, la unión y el pulido: instaladores propios para un acabado monolítico garantizado.",
-  },
-  recursos: {
-    titulo: "Recursos técnicos",
-    intro: "Fichas técnicas, guía de mantenimiento, garantía y preguntas frecuentes.",
-  },
-  distribuidores: {
-    titulo: "Distribuidores",
-    intro:
-      "Encuentre a su distribuidor autorizado o conviértase en uno. LYNX nunca cotiza por fuera del canal.",
-  },
-  nosotros: {
-    titulo: "Nosotros",
-    intro: "Un taller especializado en transformar superficies sólidas.",
-  },
   "aviso-de-privacidad": {
     titulo: "Aviso de privacidad",
     intro: "Texto vigente por confirmar con el cliente.",

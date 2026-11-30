@@ -48,13 +48,22 @@ Referencias: `PLAN.md` (planeación completa) · `../files/contexto-LYNX.md` (ma
 | 9 | Confirmar el proceso de cinco pasos y "sin subcontratos" | `PROCESO` en `src/app/page.tsx` | Propuesta basada en el manual |
 | 10 | Logotipo en vector | `src/components/Logo.tsx` | Texto provisional |
 | 11 | Webhook de Bitrix24 con permiso CRM | variable `B24_WEBHOOK_URL` | Sin configurar |
+| 13 | Cifras: años, m² de taller, número de instaladores | `CIFRAS` en `src/data/taller.ts` | De ejemplo |
+| 14 | Historia de la empresa | `src/app/nosotros/page.tsx` | Redactada con base en "20 años" del sitio de 2015 |
+| 15 | PDF: fichas técnicas, guía de mantenimiento, póliza de garantía, detalles DWG | `public/descargas/` + `DESCARGAS` en `src/data/recursos.ts` | "Archivo pendiente" |
+| 16 | Términos reales de garantía (años y cobertura) | `GARANTIA` en `recursos.ts` | 10 años de ejemplo |
+| 17 | Catálogo de colores real por marca (nombre, tono, termoformable, foto) | `CATALOGO` en `src/data/materiales.ts` | 24 colores inventados |
+| 18 | Video timelapse del taller (30–60 s) y fotos de cada paso del proceso | `src/app/taller/page.tsx` | Huecos "Video/Foto pendiente" |
+| 19 | Datos públicos de cada distribuidor: teléfono, correo, dirección | `src/data/distribuidores.ts` | De ejemplo |
 | 12 | Texto vigente del aviso de privacidad (el de 2015 está a nombre de HUO Soluciones) | `/aviso-de-privacidad` | Provisional |
 
-## Fase 2: diferenciadores
-- [ ] **Taller**: proceso en cinco pasos con video (requiere grabación en taller)
-- [ ] **Distribuidores**: localizador por estado + "Sea distribuidor"
-- [ ] **Recursos**: fichas técnicas, mantenimiento, garantía, FAQ
-- [ ] **Nosotros** y explorador de color
+## ✅ Fase 2: diferenciadores (terminada con datos de ejemplo, 2026-11-30)
+- [x] **Taller**: video del proceso (pendiente), cifras, cómo trabajamos en cinco pasos detallados, garantías del taller
+- [x] **Distribuidores**: localizador por estado (muestra al distribuidor o a la Dirección Comercial), red completa, "Sea distribuidor" con beneficios del canal y formulario → `/api/distribuidor` → lead en Bitrix
+- [x] **Recursos**: descargas (archivos pendientes), mantenimiento y limpieza, garantía, preguntas frecuentes con JSON-LD `FAQPage`
+- [x] **Nosotros**: historia, cifras, los cinco pilares del manual
+- [x] **Explorador de color** en Materiales: filtros por tono, marca y "solo termoformables", con ficha del color elegido
+- [x] Bitrix centralizado en `src/lib/bitrix.ts` (lo usan los dos formularios)
 
 ## Fase 3: SEO, medición y lanzamiento
 - [ ] Metadata por página, JSON-LD por proyecto, GA4 / Meta Pixel / Pinterest Tag con consentimiento

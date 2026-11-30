@@ -4,6 +4,7 @@ import { Contenedor, CtaCierre, Ejemplo, TarjetaProyecto, TituloSeccion, btnSecu
 import { APLICACIONES } from "@/data/aplicaciones";
 import { PROYECTOS } from "@/data/proyectos";
 import { CONTRACT, CUSTOM, MARCAS } from "@/data/materiales";
+import { PROCESO } from "@/data/taller";
 
 const PROPIEDADES = [
   { titulo: "No porosa", dato: "Absorción < 0.1 %", texto: "Bacterias, hongos y olores no tienen dónde instalarse." },
@@ -12,14 +13,6 @@ const PROPIEDADES = [
   { titulo: "Reparable en sitio", dato: "Lijado y pulido", texto: "Rayones y golpes desaparecen sin cambiar la pieza." },
 ];
 
-// El proceso sí es una secuencia: se numera.
-const PROCESO = [
-  { titulo: "Asesoría y diseño", texto: "Revisamos planos con el arquitecto y su distribuidor, y proponemos despiece y uniones." },
-  { titulo: "Corte y despiece", texto: "Cortamos en taller con tolerancias de fábrica." },
-  { titulo: "Termoformado", texto: "Calentamos y curvamos el material en moldes hechos para cada pieza." },
-  { titulo: "Unión y pulido", texto: "Fundimos las uniones y pulimos hasta que desaparecen." },
-  { titulo: "Instalación certificada", texto: "Nuestros instaladores entregan en obra. Sin subcontratos." },
-];
 
 export default function Inicio() {
   const destacados = PROYECTOS.filter((p) => p.destacado).slice(0, 3);
@@ -108,7 +101,7 @@ export default function Inicio() {
                   <span className="font-display text-2xl font-medium text-quirofano tabular-nums">{i + 1}</span>
                   <div>
                     <h3 className="font-display text-xl font-medium">{paso.titulo}</h3>
-                    <p className="mt-1 text-grafito-suave">{paso.texto}</p>
+                    <p className="mt-1 text-grafito-suave">{paso.corto}</p>
                   </div>
                 </li>
               ))}
