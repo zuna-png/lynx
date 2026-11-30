@@ -15,15 +15,40 @@ Referencias: `PLAN.md` (planeación completa) · `../files/contexto-LYNX.md` (ma
 
 ---
 
-## 🔜 Fase 1: núcleo (no depende del cliente; usa contenido provisional marcado)
+## ✅ Fase 1: núcleo (terminada con datos de ejemplo, 2026-11-30)
+- [x] **Inicio completo**: propiedades con datos, aplicaciones, proyectos destacados, proceso "del taller a la obra", Contract frente a Custom, marcas, CTA de cierre
+- [x] **Aplicaciones**: índice y plantilla de sector (problema → beneficios → piezas tipo → proyectos → CTA) para las cuatro aplicaciones
+- [x] **Proyectos**: listado filtrable por aplicación y caso de estudio (ficha, reto, solución, piezas, galería, relacionados)
+- [x] **Superficie sólida**: razones, comparación con piedra natural y cuarzo, datos técnicos
+- [x] **Materiales**: Contract (7 colores), Custom (muestra de variedad), marcas
+- [x] **Agende asesoría**: formulario con "¿Ya trabaja con un distribuidor?" y enrutado (elegido → por zona → Dirección Comercial) → `/api/asesoria` → `crm.lead.add` en Bitrix24. Sin `B24_WEBHOOK_URL` solo registra en consola
+- [x] Se prellena desde las páginas de aplicación (`/contacto?aplicacion=salud`)
 
-Orden sugerido:
-1. [ ] **Inicio completo** (PLAN §5.1): cuatro propiedades con datos, proyectos destacados, proceso "del taller a la obra", Contract frente a Custom, CTA de cierre.
-2. [ ] **Plantilla de aplicación + `/aplicaciones/salud`**: es el sector con más argumento técnico. Luego Residencial, Corporativo/Retail, Hospitality/Educación.
-3. [ ] **Proyectos**: modelo de datos, listado filtrable por aplicación y material, plantilla de caso de estudio. Arranca con Stuart e ITESO (fotos del sitio actual, si tienen resolución suficiente).
-4. [ ] **Superficie sólida**: qué es, propiedades, comparación con piedra natural y cuarzo.
-5. [ ] **Materiales**: Contract y Custom, marcas (Corian, HI-MACS, Krion, Gibraltar, Formica).
-6. [ ] **Contacto / Agende asesoría**: formulario que pregunta "¿Ya trabaja con un distribuidor LYNX?" → ruta API → lead en Bitrix24 con distribuidor y zona, más correo de respaldo. Validación con Zod y Cloudflare Turnstile. Reutilizar `LADE/web/src/lib/bitrix-bot`.
+**Contenido de ejemplo:** todo dato inventado lleva `ejemplo: true` y se ve en pantalla con la etiqueta **Ejemplo**. Las fotos faltantes aparecen como "Foto pendiente: …" y describen qué foto se necesita. **No lanzar mientras se vea alguna de las dos.** Los proyectos de ejemplo no entran al sitemap.
+
+### Pendiente técnico de Fase 1
+- [ ] Cloudflare Turnstile y límite de envíos por IP en `/api/asesoria` (hoy solo hay honeypot)
+- [ ] Correo de respaldo de cada solicitud (Resend), por si Bitrix falla
+- [ ] Configurar `B24_WEBHOOK_URL` en Vercel (webhook con permiso CRM)
+
+---
+
+## 📋 Datos del cliente → dónde van
+
+| # | Dato | Archivo | Hoy |
+|---|---|---|---|
+| 1 | Teléfono, WhatsApp, correo, dirección oficiales | `src/lib/contacto.ts` | Datos de 2015 + WhatsApp falso |
+| 2 | Distribuidores: nombre, ciudad, estados que atiende, responsable en Bitrix | `src/data/distribuidores.ts` | 3 de ejemplo |
+| 3 | Quién atiende las zonas sin distribuidor | `SIN_DISTRIBUIDOR` en `distribuidores.ts` | "Dirección Comercial LYNX" |
+| 4 | Proyectos: título, cliente (¿se puede nombrar?), ciudad, año, sector, material y color, m², reto, solución, piezas, **fotos** | `src/data/proyectos.ts` + `public/proyectos/` | 6 de ejemplo (Stuart e ITESO con datos inventados) |
+| 5 | Los 7 colores de la línea Contract | `CONTRACT` en `src/data/materiales.ts` | Nombres y colores inventados |
+| 6 | Marcas vigentes (¿Gibraltar? ¿Ralph Wilson?) | `MARCAS` en `materiales.ts` | Las 5 del sitio de 2015 |
+| 7 | Fichas técnicas por marca (validan absorción, densidad, temperatura) | `DATOS_TECNICOS` en `materiales.ts` | Valores típicos de la categoría |
+| 8 | Fotos por aplicación (una por sector, en uso) | `src/app/aplicaciones/` | Huecos "Foto pendiente" |
+| 9 | Confirmar el proceso de cinco pasos y "sin subcontratos" | `PROCESO` en `src/app/page.tsx` | Propuesta basada en el manual |
+| 10 | Logotipo en vector | `src/components/Logo.tsx` | Texto provisional |
+| 11 | Webhook de Bitrix24 con permiso CRM | variable `B24_WEBHOOK_URL` | Sin configurar |
+| 12 | Texto vigente del aviso de privacidad (el de 2015 está a nombre de HUO Soluciones) | `/aviso-de-privacidad` | Provisional |
 
 ## Fase 2: diferenciadores
 - [ ] **Taller**: proceso en cinco pasos con video (requiere grabación en taller)
