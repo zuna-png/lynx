@@ -1,9 +1,9 @@
 import { NextResponse } from "next/server";
-import { enrutar, validar, type SolicitudAsesoria } from "@/lib/asesoria";
-import { crearLeadBitrix } from "@/lib/bitrix";
+import { NECESIDADES, enrutar, validar, type SolicitudAsesoria } from "@/lib/asesoria";
+import { TIPO_SOLICITUD, crearLeadBitrix, idDireccionComercial } from "@/lib/bitrix";
 import { aplicacionPorSlug } from "@/data/aplicaciones";
 
-// Crea un prospecto en Bitrix24 con el distribuidor asignado (canal protegido).
+// Crea un prospecto en Bitrix24 con el distribuidor asignado (enrutado al distribuidor).
 // TODO antes de producción: Cloudflare Turnstile + límite de envíos por IP.
 
 export async function POST(req: Request) {
@@ -22,7 +22,11 @@ export async function POST(req: Request) {
 
   const { distribuidor, atiende, motivo } = enrutar(s);
   const app = aplicacionPorSlug(s.aplicacion)?.titulo ?? s.aplicacion;
+  const necesidad = NECESIDADES[s.necesidad as keyof typeof NECESIDADES];
+  const responsable = distribuidor?.bitrixUserId ?? idDireccionComercial();
   const comentarios = [
+    "Tipo: Cliente final",
+    `Necesita: ${necesidad}`,
     `Atiende: ${atiende} (${motivo})`,
     `Perfil: ${s.perfil}`,
     `Proyecto: ${app}, ${s.estado}`,
@@ -36,14 +40,14 @@ export async function POST(req: Request) {
   try {
     await crearLeadBitrix(
       {
-        TITLE: `Web LYNX: ${app}, ${s.estado}`,
+        TITLE: `Web LYNX cliente: ${necesidad}, ${app}, ${s.estado}`,
         NAME: s.nombre,
         COMPANY_TITLE: s.empresa,
         EMAIL: [{ VALUE: s.email, VALUE_TYPE: "WORK" }],
         PHONE: [{ VALUE: s.telefono, VALUE_TYPE: "WORK" }],
-        SOURCE_DESCRIPTION: "lynxsurfaces.com, formulario de asesoría",
+        SOURCE_DESCRIPTION: TIPO_SOLICITUD.cliente,
         COMMENTS: comentarios,
-        ...(distribuidor?.bitrixUserId ? { ASSIGNED_BY_ID: distribuidor.bitrixUserId } : {}),
+        ...(responsable ? { ASSIGNED_BY_ID: responsable } : {}),
       },
       "asesoria",
     );

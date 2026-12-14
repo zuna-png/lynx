@@ -1,4 +1,4 @@
-// Solicitud de asesoría: validación y enrutado al distribuidor (canal protegido).
+// Solicitud de cliente final (cotización o asesoría): validación y enrutado al distribuidor.
 // Lo usan el formulario (cliente) y la ruta /api/asesoria (servidor).
 
 import { DISTRIBUIDORES, ESTADOS, SIN_DISTRIBUIDOR, distribuidorPorEstado } from "@/data/distribuidores";
@@ -14,7 +14,13 @@ export const PERFILES = [
 
 export const ETAPAS = ["Diseño o anteproyecto", "Especificación o licitación", "Obra en proceso"] as const;
 
+export const NECESIDADES = {
+  cotizacion: "Cotización",
+  asesoria: "Asesoría técnica (planos, viabilidad)",
+} as const;
+
 export type SolicitudAsesoria = {
+  necesidad: "cotizacion" | "asesoria" | "";
   nombre: string;
   empresa: string;
   perfil: string;
@@ -37,6 +43,7 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export function validar(s: SolicitudAsesoria): Errores {
   const e: Errores = {};
+  if (s.necesidad !== "cotizacion" && s.necesidad !== "asesoria") e.necesidad = "Indíquenos qué necesita.";
   if (s.nombre.trim().length < 2) e.nombre = "Escriba su nombre.";
   if (!PERFILES.includes(s.perfil as (typeof PERFILES)[number])) e.perfil = "Elija la opción que mejor lo describe.";
   if (!EMAIL_RE.test(s.email.trim())) e.email = "Escriba un correo válido, por ejemplo nombre@despacho.com.";

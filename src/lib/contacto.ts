@@ -24,4 +24,4 @@ export const DIRECCION = [
 ];
 
 /** Política del grupo; fortaleza reconocida por los distribuidores. */
-export const TIEMPO_COTIZACION = "Cotización en 48 horas o menos";
+export const TIEMPO_COTIZACION = "Cotización en 48 horas";

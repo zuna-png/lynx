@@ -1,19 +1,19 @@
 import type { Metadata } from "next";
 import FormularioAsesoria from "@/components/FormularioAsesoria";
 import { Contenedor } from "@/components/ui";
-import { DIRECCION, EMAIL, TELEFONO, TELEFONO_LEGIBLE, TIEMPO_COTIZACION } from "@/lib/contacto";
+import { DIRECCION, EMAIL, TELEFONO, TELEFONO_LEGIBLE } from "@/lib/contacto";
 import { whatsappUrl } from "@/lib/whatsapp";
 
 export const metadata: Metadata = {
-  title: "Agende asesoría en superficies sólidas",
+  title: "Agendar asesoría en superficies sólidas",
   description:
-    "Cuéntenos de su proyecto y lo canalizamos con su distribuidor autorizado LYNX. Cotización en 48 horas o menos.",
+    "Revisamos los planos de su proyecto con usted y con su distribuidor autorizado LYNX. Sin compromiso.",
 };
 
 const PASOS = [
   "Nos cuenta de su proyecto en este formulario.",
-  "Su distribuidor autorizado lo contacta y revisa planos con nuestro equipo técnico.",
-  "Recibe la cotización del distribuidor en 48 horas o menos.",
+  "Su distribuidor autorizado lo contacta y revisa los planos con nuestro equipo técnico.",
+  "Si lo necesita, recibe la cotización de su distribuidor en 48 horas.",
 ];
 
 export default function Contacto() {
@@ -22,10 +22,10 @@ export default function Contacto() {
       <div className="grid gap-14 lg:grid-cols-[1fr_1.7fr]">
         <div>
           <h1 className="text-[clamp(2.25rem,5vw,4rem)] font-semibold leading-[1.02] tracking-[-0.025em]">
-            Agende asesoría en superficies sólidas
+            Agendar asesoría en superficies sólidas
           </h1>
           <p className="mt-6 text-lg text-grafito-suave max-w-[32rem]">
-            {TIEMPO_COTIZACION}, siempre a través de su distribuidor autorizado.
+            Le ayudamos a definir el material y la solución revisando los planos de su proyecto. Sin compromiso.
           </p>
 
           <ol className="mt-10 border-t border-niebla">
@@ -50,7 +50,7 @@ export default function Contacto() {
           </div>
         </div>
 
-        <FormularioAsesoria />
+        <FormularioAsesoria necesidadInicial="asesoria" />
       </div>
     </Contenedor>
   );

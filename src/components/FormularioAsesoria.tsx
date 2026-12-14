@@ -4,13 +4,13 @@ import Link from "next/link";
 import { useEffect, useState, type ReactNode } from "react";
 import { APLICACIONES } from "@/data/aplicaciones";
 import { DISTRIBUIDORES, ESTADOS } from "@/data/distribuidores";
-import { ETAPAS, PERFILES, validar, type Errores, type SolicitudAsesoria } from "@/lib/asesoria";
+import { ETAPAS, NECESIDADES, PERFILES, validar, type Errores, type SolicitudAsesoria } from "@/lib/asesoria";
 import { TIEMPO_COTIZACION } from "@/lib/contacto";
 import { whatsappUrl } from "@/lib/whatsapp";
 import { btnPrimario, Ejemplo } from "./ui";
 
 const VACIA: SolicitudAsesoria = {
-  nombre: "", empresa: "", perfil: "", email: "", telefono: "", estado: "", aplicacion: "",
+  necesidad: "cotizacion", nombre: "", empresa: "", perfil: "", email: "", telefono: "", estado: "", aplicacion: "",
   etapa: "", m2: "", mensaje: "", tieneDistribuidor: "", distribuidorId: "", privacidad: false, sitio: "",
 };
 
@@ -30,17 +30,20 @@ function Campo({ id, label, error, opcional, children }: { id: string; label: st
   );
 }
 
-export default function FormularioAsesoria() {
-  const [s, setS] = useState<SolicitudAsesoria>(VACIA);
+export default function FormularioAsesoria({ necesidadInicial = "cotizacion" }: { necesidadInicial?: "cotizacion" | "asesoria" }) {
+  const [s, setS] = useState<SolicitudAsesoria>({ ...VACIA, necesidad: necesidadInicial });
   const [errores, setErrores] = useState<Errores>({});
   const [estado, setEstado] = useState<"editando" | "enviando" | "enviado" | "error">("editando");
   const [atiende, setAtiende] = useState("");
   const [errorGeneral, setErrorGeneral] = useState("");
 
-  // Prellenado desde las páginas de aplicación: /contacto?aplicacion=salud
+  // Prellenado desde las páginas de aplicación: /cotizar?aplicacion=<slug>&distribuidor=<id>
   useEffect(() => {
-    const app = new URLSearchParams(window.location.search).get("aplicacion");
+    const q = new URLSearchParams(window.location.search);
+    const app = q.get("aplicacion");
+    const dist = q.get("distribuidor");
     if (app && APLICACIONES.some((a) => a.slug === app)) setS((v) => ({ ...v, aplicacion: app }));
+    if (dist && DISTRIBUIDORES.some((d) => d.id === dist)) setS((v) => ({ ...v, tieneDistribuidor: "si", distribuidorId: dist }));
   }, []);
 
   const set = <K extends keyof SolicitudAsesoria>(k: K, v: SolicitudAsesoria[K]) => {
@@ -105,7 +108,25 @@ export default function FormularioAsesoria() {
         <label>No llenar <input tabIndex={-1} autoComplete="off" value={s.sitio} onChange={(e) => set("sitio", e.target.value)} /></label>
       </div>
 
-      <fieldset>
+      <fieldset aria-describedby={errores.necesidad ? "necesidad-error" : undefined}>
+        <legend className="font-display text-xl font-medium">¿Qué necesita?</legend>
+        <div className="mt-4 flex flex-wrap gap-3" id="necesidad" tabIndex={-1}>
+          {(["cotizacion", "asesoria"] as const).map((v) => (
+            <label
+              key={v}
+              className={`inline-flex items-center gap-3 min-h-[48px] px-5 rounded-full border cursor-pointer has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-quirofano ${
+                s.necesidad === v ? "border-quirofano bg-bruma/60" : "border-niebla"
+              }`}
+            >
+              <input type="radio" name="necesidad" value={v} checked={s.necesidad === v} onChange={() => set("necesidad", v)} className="accent-quirofano h-4 w-4" />
+              {NECESIDADES[v]}
+            </label>
+          ))}
+        </div>
+        {errores.necesidad && <p id="necesidad-error" className="mt-1.5 text-[14px] text-red-700">{errores.necesidad}</p>}
+      </fieldset>
+
+      <fieldset className="mt-10">
         <legend className="font-display text-xl font-medium">Sobre usted</legend>
         <div className="mt-5 grid gap-5 sm:grid-cols-2">
           <Campo id="nombre" label="Nombre" error={errores.nombre}>
@@ -171,7 +192,7 @@ export default function FormularioAsesoria() {
       <fieldset className="mt-10" aria-describedby={errores.tieneDistribuidor ? "tieneDistribuidor-error" : undefined}>
         <legend className="font-display text-xl font-medium">¿Ya trabaja con un distribuidor LYNX?</legend>
         <p className="mt-1 text-[15px] text-grafito-suave">
-          Atendemos cada proyecto a través de un distribuidor autorizado. Nunca cotizamos por fuera de él.
+          Atendemos cada proyecto a través de un distribuidor autorizado.
         </p>
         <div className="mt-4 flex flex-wrap gap-3" id="tieneDistribuidor" tabIndex={-1}>
           {(["si", "no"] as const).map((v) => (
@@ -234,7 +255,7 @@ export default function FormularioAsesoria() {
       )}
 
       <button type="submit" disabled={estado === "enviando"} className={`${btnPrimario} mt-8 w-full sm:w-auto disabled:opacity-60`}>
-        {estado === "enviando" ? "Enviando solicitud…" : "Solicitar asesoría"}
+        {estado === "enviando" ? "Enviando solicitud…" : s.necesidad === "cotizacion" ? "Solicitar cotización" : "Solicitar asesoría"}
       </button>
     </form>
   );

@@ -21,7 +21,7 @@ export const CONTRACT = {
 
 export const CUSTOM = {
   titulo: "Línea Custom",
-  resumen: "Más de 100 colores termoformables, incluidos translúcidos para retroiluminar. Para diseño a medida.",
+  resumen: "Más de 150 diseños para interior y exterior, incluidos translúcidos para retroiluminar. Para diseño a medida.",
   // Muestra visual de la variedad (no es el catálogo real).
   muestra: [
     "#F6F4EF", "#E9E4D8", "#D8CFC0", "#C3B49B", "#A88F6E", "#7D6650",
@@ -71,7 +71,8 @@ export const CATALOGO: { ejemplo: boolean; colores: ColorCatalogo[] } = {
   ],
 };
 
-export const MARCAS = [
+export type Marca = { nombre: string; texto: string; logo?: string };
+export const MARCAS: Marca[] = [
   { nombre: "Corian", texto: "La superficie sólida original de DuPont. Amplio catálogo y termoformado de alta precisión." },
   { nombre: "HI-MACS", texto: "Superficie de LX Hausys con colores translúcidos para piezas retroiluminadas." },
   { nombre: "Krion", texto: "Superficie de Porcelanosa con cualidades antibacterianas, 100% reciclable." },

@@ -37,16 +37,16 @@ export default function Localizador() {
               <div><dt className="text-grafito-suave">Correo</dt><dd className="font-medium break-all">{d.email}</dd></div>
               <div><dt className="text-grafito-suave">Dirección</dt><dd className="font-medium">{d.direccion}</dd></div>
             </dl>
-            <Link href="/contacto" className={`${btnPrimario} mt-8`}>Agende asesoría con {d.nombre}</Link>
+            <Link href={`/cotizar?distribuidor=${d.id}`} className={`${btnPrimario} mt-8`}>Cotizar mi proyecto con {d.nombre}</Link>
           </div>
         )}
         {estado && !d && (
           <div className="border-t border-niebla pt-8">
             <h3 className="text-2xl font-semibold tracking-[-0.015em]">Aún no tenemos distribuidor en {estado}.</h3>
             <p className="mt-2 text-grafito-suave max-w-[36rem]">
-              Su proyecto lo atiende {SIN_DISTRIBUIDOR}. Agende una asesoría y lo contactamos.
+              Su proyecto lo atiende {SIN_DISTRIBUIDOR}. Solicite su cotización y lo contactamos.
             </p>
-            <Link href="/contacto" className={`${btnPrimario} mt-6`}>Agende asesoría</Link>
+            <Link href="/cotizar" className={`${btnPrimario} mt-6`}>Cotizar mi proyecto</Link>
           </div>
         )}
         {!estado && (

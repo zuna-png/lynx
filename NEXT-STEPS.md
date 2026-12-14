@@ -1,8 +1,44 @@
 # LYNX web: siguientes pasos
 
-Última actualización: 2026-11-30
+Última actualización: 2026-12-14
 
 Referencias: `PLAN.md` (planeación completa) · `../files/contexto-LYNX.md` (marca) · `README.md` (dónde se cambia cada dato)
+
+---
+
+## Ronda textos v2 + imagen (en curso, 2026-12-14)
+
+Plan: `PLAN-TEXTOS-V2.md`. Decidido por el usuario: trato de **usted** en todo el sitio; se conservan las secciones y páginas que el .docx no menciona; cifras del taller siguen como "Ejemplo"; slugs nuevos `salud-bienestar`, `hoteles-restaurantes`, `residencial`, `corporativo-comercial` (sin redirecciones); solicitudes de distribuidor asignadas a Dirección Comercial.
+
+- [ ] Textos del .docx en todo el sitio (convertidos a usted)
+- [ ] CTA "Cotizar mi proyecto" (`/cotizar`) que enruta al distribuidor; "canal protegido" fuera de textos para cliente final
+- [x] Solicitud de distribuidor separada (`/cotizar/distribuidor`), marcada distinto en Bitrix (`SOURCE_DESCRIPTION` "Web: cliente final" / "Web: distribuidor" / "Web: alta de distribuidor")
+- [x] Sistema de imagen: `public/medios/`, registro `src/data/medios.ts`, componentes `Imagen` y `VideoLoop` con marcador neutro
+- [ ] Hero a sangre, tarjetas de sector con foto, galería de proyectos, video del proceso, logotipos de marcas, macros del material, bandas oscuras
+
+### Datos nuevos que hacen falta del cliente
+- [ ] ID de usuario en Bitrix de la Dirección Comercial → variable `B24_DIRECCION_COMERCIAL_ID` (también en Vercel)
+- [ ] ID de usuario en Bitrix de cada distribuidor (`bitrixUserId` en `distribuidores.ts`); mientras falte, sus leads quedan con Dirección Comercial
+- [ ] ¿Usan un campo propio o etiqueta en Bitrix para separar cliente / distribuidor? (hoy se distingue por título y `SOURCE_DESCRIPTION`)
+- [ ] Planos del distribuidor: esta ronda se piden como **liga** (Drive, Dropbox, WeTransfer). Adjuntar archivo requiere almacenamiento aparte (Vercel Blob o similar) por el límite de 4.5 MB de Vercel; decidir si vale la pena
+- [ ] Salud: el .docx lista "Cubiertas para muebles de consultorio" y "Cubiertas para consultorios"; ¿son la misma pieza?
+- [ ] Términos de garantía en PDF (el Taller ya enlaza a ellos)
+
+### Fotos y videos a pedir (cada espacio ya existe en el sitio con su proporción)
+Opción inmediata: **recuperar las fotos del sitio actual lynxsurfaces.com** (Stuart, ITESO y las del carrusel) si tienen resolución suficiente (mínimo 2400 px de ancho para el Hero, 1600 px para el resto). Pedir permiso al cliente antes de usarlas.
+
+| # | Dónde | Qué | Formato |
+|---|---|---|---|
+| 1 | Hero del inicio | Pieza curva monolítica en uso (recepción o cubierta con canto termoformado), con espacio limpio a la izquierda para el texto | Foto 21:9 horizontal ≥2400 px, o video 10–20 s sin audio, 1920 px, ≤4 MB, con póster |
+| 2 | Tarjetas y cabecera de cada sector (4) | Salud: lavabo quirúrgico o central de enfermería. Hoteles: barra o lavabo público. Residencial: isla con tarja integrada. Corporativo: recepción con logotipo integrado | 4:3 y 16:9, ≥1600 px |
+| 3 | Proyectos | 3 a 8 fotos por proyecto: plano general, detalle de unión, canto curvo, proceso en taller | 4:3 y 3:2, ≥1600 px |
+| 4 | Del taller a la obra (inicio) y Taller | Timelapse de termoformado y pulido | Video 30–60 s sin audio, 16:9, con póster |
+| 5 | Taller, 5 pasos | Una foto por paso: revisión de planos, corte CNC, termoformado sobre matriz, unión y pulido, instalación en obra | 4:3, ≥1600 px |
+| 6 | Superficie sólida (macros) | Unión pulida sin junta, canto curvo termoformado, pieza retroiluminada | 1:1, macro, ≥1600 px |
+| 7 | Materiales | Logotipos en vector (SVG) de las marcas que sí se trabajan hoy | SVG monocromo |
+| 8 | Bandas oscuras | Detalle de taller o de material con luz baja, para fondo grafito | 21:9, ≥2400 px |
+
+Los archivos van en `public/medios/` y se dan de alta en `src/data/medios.ts` (cambiar solo `src`).
 
 ---
 

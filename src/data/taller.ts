@@ -1,36 +1,35 @@
-// Taller, proceso y cifras de la empresa.
-// El proceso se basa en el manual (taller propio de termoformado + instaladores
-// especializados). ⚠ Confirmar con el cliente (NEXT-STEPS, dato 9).
+// Proceso, cifras y garantías del taller. Textos del cliente (WEB-LYNX.docx, dic 2026). Cifras de ejemplo hasta confirmar.
 
 export const PROCESO = [
   {
-    titulo: "Asesoría y diseño",
-    corto: "Revisamos planos con el arquitecto y su distribuidor, y proponemos despiece y uniones.",
+    titulo: "Asesoría y diseño técnico",
+    corto: "Analizamos los planos y definimos uniones, piezas y traslado a obra.",
     detalle:
-      "Antes de cortar, definimos dónde van las uniones para que queden fuera de la vista y de las zonas de agua, qué piezas se termoforman y cómo se transportan a obra.",
+      "Antes de cortar, analizamos los planos de su proyecto para definir la ubicación estratégica de las uniones, fuera de la vista y lejos de zonas de agua; determinar qué piezas se postforman o termoforman, y planear su logística de traslado a obra.",
   },
   {
-    titulo: "Corte y despiece",
-    corto: "Cortamos en taller con tolerancias de fábrica.",
-    detalle: "Cada pieza se corta y se cantea en taller, no en obra, para controlar medidas y acabados.",
+    titulo: "Corte y despiece de precisión",
+    corto: "Cortamos, mecanizamos y canteamos cada pieza en nuestro taller.",
+    detalle:
+      "Cada pieza se corta, se mecaniza y se cantea en nuestro taller a partir de los planos del proyecto, para asegurar exactitud dimensional y control de acabados antes de su traslado.",
   },
   {
-    titulo: "Termoformado",
-    corto: "Calentamos y curvamos el material en moldes hechos para cada pieza.",
+    titulo: "Termoformado y postformado a medida",
+    corto: "Damos forma a cada pieza con calor o con uniones especializadas.",
     detalle:
-      "El material se calienta hasta volverse flexible, se curva sobre un molde fabricado para esa pieza y se enfría sin perder resistencia.",
+      "Combinamos dos vías de conformado según el diseño de la pieza: el termoformado, donde el material se calienta con control térmico y se moldea sobre matrices a medida sin perder resistencia, y el postformado, donde armamos y damos forma a piezas mediante uniones con adhesivos especializados.",
   },
   {
-    titulo: "Unión y pulido",
-    corto: "Fundimos las uniones y pulimos hasta que desaparecen.",
+    titulo: "Unión y pulido monolítico",
+    corto: "Unimos y pulimos hasta lograr continuidad total.",
     detalle:
-      "Las piezas se unen con adhesivo del mismo material y color. Después se lijan y se pulen hasta que la unión no se ve ni se siente al tacto.",
+      "Ensamblamos las piezas con adhesivos formulados en la misma composición y tono de la superficie, para después lijar y pulir hasta lograr una continuidad total a la vista y al tacto.",
   },
   {
-    titulo: "Instalación certificada",
-    corto: "Nuestros instaladores entregan en obra. Sin subcontratos.",
+    titulo: "Instalación certificada en obra",
+    corto: "El mismo equipo instala y entrega en obra.",
     detalle:
-      "El mismo equipo que fabricó la pieza la instala, hace las uniones finales en sitio y entrega con supervisión técnica.",
+      "El mismo equipo que manufacturó cada elemento ejecuta la instalación, resuelve las uniones finales en sitio y realiza la entrega bajo estricta supervisión técnica.",
   },
 ];
 
@@ -39,23 +38,25 @@ export const CIFRAS = {
   ejemplo: true,
   items: [
     { valor: "+20", etiqueta: "años transformando superficie sólida" },
-    { valor: "1,200 m²", etiqueta: "de taller de termoformado" },
+    { valor: "1,200 m²", etiqueta: "de taller de postformado" },
     { valor: "15", etiqueta: "instaladores certificados" },
-    { valor: "48 h", etiqueta: "o menos para cotizar" },
+    { valor: "48 horas", etiqueta: "tiempo máximo para entrega de cotización" },
   ],
 };
 
 export const GARANTIAS_TALLER = [
   {
     titulo: "Instaladores certificados",
-    texto: "Cada instalador pasa por certificación en taller y trabaja con supervisión técnica en obra.",
+    texto: "Personal capacitado y certificado en taller, operando siempre bajo supervisión técnica en obra.",
   },
   {
     titulo: "Acabado monolítico",
-    texto: "Si una unión se ve o se siente, la rehacemos.",
+    texto:
+      "Uniones imperceptibles a la vista y al tacto. Si algún detalle no cumple nuestro estándar en la entrega, se corrige o rehace.",
   },
   {
     titulo: "Un solo responsable",
-    texto: "El taller que fabrica es el que instala. No hay a quién culpar más que a nosotros.",
+    texto:
+      "Fabricación e instalación bajo el mismo equipo de taller, garantizando control total y respuesta directa en todo su proyecto.",
   },
 ];

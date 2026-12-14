@@ -10,7 +10,8 @@ export const MENU: Enlace[] = [
   { href: "/distribuidores", label: "Distribuidores" },
 ];
 
-export const CTA_ASESORIA: Enlace = { href: "/contacto", label: "Agende asesoría" };
+export const CTA_ASESORIA: Enlace = { href: "/contacto", label: "Agendar asesoría" };
+export const CTA_COTIZAR: Enlace = { href: "/cotizar", label: "Cotizar mi proyecto" };
 
 export const PIE: { titulo: string; enlaces: Enlace[] }[] = [
   {
@@ -24,10 +25,10 @@ export const PIE: { titulo: string; enlaces: Enlace[] }[] = [
   {
     titulo: "Aplicaciones",
     enlaces: [
-      { href: "/aplicaciones/salud", label: "Salud" },
+      { href: "/aplicaciones/salud-bienestar", label: "Salud y bienestar" },
+      { href: "/aplicaciones/hoteles-restaurantes", label: "Hoteles, restaurantes y cafeterías" },
       { href: "/aplicaciones/residencial", label: "Residencial" },
-      { href: "/aplicaciones/corporativo-retail", label: "Corporativo y retail" },
-      { href: "/aplicaciones/hospitality-educacion", label: "Hospitality y educación" },
+      { href: "/aplicaciones/corporativo-comercial", label: "Corporativo y comercial" },
     ],
   },
   {
@@ -37,6 +38,7 @@ export const PIE: { titulo: string; enlaces: Enlace[] }[] = [
       { href: "/taller", label: "Taller e instalación" },
       { href: "/proyectos", label: "Proyectos" },
       { href: "/distribuidores", label: "Distribuidores" },
+      { href: "/cotizar/distribuidor", label: "Cotización para distribuidores" },
     ],
   },
 ];

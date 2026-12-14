@@ -20,6 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "recursos",
     "nosotros",
     "contacto",
+    "cotizar",
     ...Object.keys(PAGINAS),
   ];
   return rutas.map((ruta) => ({ url: ruta ? `${BASE}/${ruta}` : BASE, lastModified: new Date() }));

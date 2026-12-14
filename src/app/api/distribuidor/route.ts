@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { crearLeadBitrix } from "@/lib/bitrix";
+import { TIPO_SOLICITUD, crearLeadBitrix, idDireccionComercial } from "@/lib/bitrix";
 import { validarDistribuidor, type SolicitudDistribuidor } from "@/lib/distribuidor";
 
 // Solicitudes para ser distribuidor: van a la Dirección Comercial, no a un distribuidor.
@@ -20,12 +20,13 @@ export async function POST(req: Request) {
   try {
     await crearLeadBitrix(
       {
-        TITLE: `Web LYNX: quiere ser distribuidor, ${s.ciudad}, ${s.estado}`,
+        TITLE: `Web LYNX alta de distribuidor: ${s.empresa}, ${s.ciudad}, ${s.estado}`,
         NAME: s.nombre,
         COMPANY_TITLE: s.empresa,
         EMAIL: [{ VALUE: s.email, VALUE_TYPE: "WORK" }],
         PHONE: [{ VALUE: s.telefono, VALUE_TYPE: "WORK" }],
-        SOURCE_DESCRIPTION: "lynxsurfaces.com, formulario Sea distribuidor",
+        SOURCE_DESCRIPTION: TIPO_SOLICITUD.altaDistribuidor,
+        ...(idDireccionComercial() ? { ASSIGNED_BY_ID: idDireccionComercial() } : {}),
         COMMENTS: [`Giro: ${s.giro}`, `Zona: ${s.ciudad}, ${s.estado}`, s.mensaje && `Mensaje: ${s.mensaje}`]
           .filter(Boolean)
           .join("\n"),

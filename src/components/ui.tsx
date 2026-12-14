@@ -2,6 +2,9 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import type { Proyecto } from "@/data/proyectos";
 import { aplicacionPorSlug } from "@/data/aplicaciones";
+import { medioPendiente } from "@/data/medios";
+import { Imagen } from "./Imagen";
+import { VideoLoop } from "./VideoLoop";
 
 /* Botones: primario (acento) y secundario (contorno). */
 const BASE = "inline-flex items-center justify-center min-h-[52px] px-7 rounded-full font-medium transition-colors";
@@ -39,14 +42,10 @@ export function Ejemplo({ className = "" }: { className?: string }) {
   );
 }
 
-/**
- * Hueco para una foto que aún no existe. Dice qué foto hace falta, para que
- * la lista de fotos pendientes salga del propio sitio.
- */
+/** @deprecated usar Imagen o VideoLoop */
 export function FotoPendiente({
   descripcion,
   className = "",
-  tono = "#DCE3E6",
   video = false,
 }: {
   descripcion: string;
@@ -54,33 +53,19 @@ export function FotoPendiente({
   tono?: string;
   video?: boolean;
 }) {
-  const tipo = video ? "Video pendiente" : "Foto pendiente";
-  return (
-    <div
-      role="img"
-      aria-label={`${tipo}: ${descripcion}`}
-      className={`relative overflow-hidden rounded-[1.25rem] ${className}`}
-      style={{ background: `linear-gradient(150deg, ${tono} 0%, #F7F9FA 55%, ${tono} 100%)` }}
-    >
-      {/* Curva de termoformado como marca de agua */}
-      <svg viewBox="0 0 200 120" preserveAspectRatio="none" className="absolute inset-0 h-full w-full" aria-hidden>
-        <path d="M0 95 H70 C90 95 88 40 120 40 H200" fill="none" stroke="#0E5C66" strokeOpacity="0.14" strokeWidth="1.2" />
-      </svg>
-      {video && (
-        <span aria-hidden className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex h-16 w-16 items-center justify-center rounded-full bg-blanco/90 text-quirofano shadow-sm">
-          <svg viewBox="0 0 24 24" className="h-6 w-6 translate-x-0.5" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
-        </span>
-      )}
-      <p className="absolute left-4 bottom-3 right-4 text-[13px] text-grafito-suave">{tipo}: {descripcion}</p>
-    </div>
-  );
+  const medio = medioPendiente(descripcion);
+  return video ? <VideoLoop medio={medio} className={className} /> : <Imagen medio={medio} className={className} />;
 }
 
 export function TarjetaProyecto({ p }: { p: Proyecto }) {
   const app = aplicacionPorSlug(p.aplicacion);
   return (
     <Link href={`/proyectos/${p.slug}`} className="group block">
-      <FotoPendiente descripcion={p.fotos[0]} className="aspect-[4/3]" />
+      <div className="overflow-hidden rounded-[1.25rem]">
+        <div className="motion-safe:group-hover:scale-[1.02] transition-transform duration-500">
+          <Imagen medio={medioPendiente(p.fotos[0])} proporcion="4/3" />
+        </div>
+      </div>
       <div className="mt-4 flex items-start justify-between gap-3">
         <h3 className="font-display text-xl font-medium group-hover:text-quirofano transition-colors">{p.titulo}</h3>
         {p.ejemplo && <Ejemplo className="shrink-0 mt-0.5" />}
@@ -93,18 +78,58 @@ export function TarjetaProyecto({ p }: { p: Proyecto }) {
   );
 }
 
-export function CtaCierre({ titulo, texto }: { titulo: string; texto: string }) {
+export function PreguntaDestacada({
+  pregunta,
+  texto,
+  href = "/contacto",
+  cta = "Agendar asesoría",
+  className = "",
+}: {
+  pregunta: string;
+  texto: string;
+  href?: string;
+  cta?: string;
+  className?: string;
+}) {
+  return (
+    <div className={`rounded-cove bg-bruma px-8 py-12 sm:px-14 grid gap-8 lg:grid-cols-2 lg:items-center ${className}`}>
+      <p className="font-display text-[clamp(1.5rem,3vw,2.25rem)] font-medium text-quirofano-oscuro">{pregunta}</p>
+      <div>
+        <p className="text-grafito-suave">{texto}</p>
+        <Link href={href} className={`${btnPrimario} mt-6`}>
+          {cta}
+        </Link>
+      </div>
+    </div>
+  );
+}
+
+export function CtaCierre({
+  titulo,
+  texto,
+  principal = "asesoria",
+}: {
+  titulo: string;
+  texto?: string;
+  principal?: "asesoria" | "cotizar";
+}) {
+  const asesoria = { href: "/contacto", etiqueta: "Agendar asesoría" };
+  const cotizar = { href: "/cotizar", etiqueta: "Cotizar mi proyecto" };
+  const [uno, dos] = principal === "cotizar" ? [cotizar, asesoria] : [asesoria, cotizar];
   return (
     <section className="mt-28">
       <Contenedor>
         <div className="rounded-cove bg-quirofano text-blanco px-8 py-14 sm:px-14 sm:py-16 grid gap-8 lg:grid-cols-[1.4fr_1fr] lg:items-end">
           <div>
             <h2 className="text-[clamp(1.875rem,3.6vw,2.75rem)] font-semibold leading-[1.08] tracking-[-0.02em]">{titulo}</h2>
-            <p className="mt-4 text-lg text-blanco/80 max-w-[36rem]">{texto}</p>
+            {texto && <p className="mt-4 text-lg text-blanco/80 max-w-[36rem]">{texto}</p>}
           </div>
           <div className="flex flex-wrap gap-3 lg:justify-end">
-            <Link href="/contacto" className={`${BASE} bg-blanco text-quirofano-oscuro hover:bg-bruma`}>
-              Agende asesoría
+            <Link href={uno.href} className={`${BASE} bg-blanco text-quirofano-oscuro hover:bg-bruma`}>
+              {uno.etiqueta}
+            </Link>
+            <Link href={dos.href} className={`${BASE} border border-blanco/40 text-blanco hover:border-blanco`}>
+              {dos.etiqueta}
             </Link>
           </div>
         </div>

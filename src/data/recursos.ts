@@ -76,7 +76,11 @@ export const FAQ = [
   },
   {
     p: "¿Cómo cotizo un proyecto?",
-    r: "Agende una asesoría o escríbanos por WhatsApp. Su distribuidor autorizado lo contacta, revisa planos con nuestro equipo técnico y le entrega la cotización en 48 horas o menos.",
+    r: "Use el botón Cotizar mi proyecto o escríbanos por WhatsApp. Su distribuidor autorizado lo contacta, revisa los planos con nuestro equipo técnico y le entrega la cotización en 48 horas.",
+  },
+  {
+    p: "¿Qué diferencia hay entre termoformado y postformado?",
+    r: "En el termoformado, el material se calienta con control térmico y se moldea sobre matrices a medida, sin perder resistencia. En el postformado, armamos y damos forma a la pieza mediante uniones con adhesivos especializados. Elegimos la vía según el diseño de cada pieza.",
   },
   {
     p: "¿Puedo comprar directamente a LYNX?",

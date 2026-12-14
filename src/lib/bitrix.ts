@@ -20,3 +20,15 @@ export async function crearLeadBitrix(fields: Record<string, unknown>, origen: s
     throw new Error(`crm.lead.add: ${json.error ?? res.status} ${json.error_description ?? ""}`.trim());
   }
 }
+
+export const TIPO_SOLICITUD = {
+  cliente: "Web: cliente final",
+  distribuidor: "Web: distribuidor",
+  altaDistribuidor: "Web: alta de distribuidor",
+} as const;
+
+/** ID de usuario Bitrix de la Dirección Comercial (env B24_DIRECCION_COMERCIAL_ID). Pendiente del cliente. */
+export function idDireccionComercial(): number | undefined {
+  const n = Number(process.env.B24_DIRECCION_COMERCIAL_ID);
+  return Number.isInteger(n) && n > 0 ? n : undefined;
+}
