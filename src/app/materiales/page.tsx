@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { Contenedor, CtaCierre, Ejemplo, TituloSeccion } from "@/components/ui";
+import { FilaMarcas } from "@/components/FilaMarcas";
 import ExploradorColor from "@/components/ExploradorColor";
 import { CONTRACT, CUSTOM, MARCAS } from "@/data/materiales";
 
 export const metadata: Metadata = {
   title: "Colores y marcas",
   description:
-    "Línea Contract con colores siempre en existencia y línea Custom con más de 100 colores termoformables. Corian, HI-MACS, Krion, Gibraltar y Formica.",
+    "Línea Contract con colores siempre en existencia y línea Custom con más de 150 diseños para interior y exterior. Corian, HI-MACS, Krion, Gibraltar y Formica.",
 };
 
 export default function Materiales() {
@@ -55,6 +56,7 @@ export default function Materiales() {
       <section id="marcas" aria-labelledby="marcas-titulo" className="mt-24 scroll-mt-24">
         <Contenedor>
           <TituloSeccion id="marcas-titulo">Marcas con las que trabajamos</TituloSeccion>
+          <FilaMarcas marcas={MARCAS} className="mt-10" />
           <ul className="mt-10 border-t border-niebla">
             {MARCAS.map((m) => (
               <li key={m.nombre} className="grid gap-2 sm:grid-cols-[16rem_1fr] sm:gap-8 border-b border-niebla py-7">

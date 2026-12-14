@@ -9,7 +9,14 @@ import { aplicacionPorSlug } from "@/data/aplicaciones";
 export async function POST(req: Request) {
   let s: SolicitudAsesoria;
   try {
-    s = (await req.json()) as SolicitudAsesoria;
+    const body: unknown = await req.json();
+    if (!body || typeof body !== "object" || Array.isArray(body)) {
+      return NextResponse.json({ ok: false, error: "Solicitud inválida." }, { status: 400 });
+    }
+    // Solo texto y booleanos; cualquier otro tipo se trata como vacío.
+    s = Object.fromEntries(
+      Object.entries(body).map(([k, v]) => [k, typeof v === "string" || typeof v === "boolean" ? v : ""]),
+    ) as unknown as SolicitudAsesoria;
   } catch {
     return NextResponse.json({ ok: false, error: "Solicitud inválida." }, { status: 400 });
   }
@@ -30,9 +37,9 @@ export async function POST(req: Request) {
     `Atiende: ${atiende} (${motivo})`,
     `Perfil: ${s.perfil}`,
     `Proyecto: ${app}, ${s.estado}`,
-    s.etapa && `Etapa: ${s.etapa}`,
-    s.m2 && `Superficie aprox.: ${s.m2} m²`,
-    s.mensaje && `Mensaje: ${s.mensaje}`,
+    s.etapa?.trim() && `Etapa: ${s.etapa.trim()}`,
+    s.m2?.trim() && `Superficie aprox.: ${s.m2.trim()} m²`,
+    s.mensaje?.trim() && `Mensaje: ${s.mensaje.trim()}`,
   ]
     .filter(Boolean)
     .join("\n");

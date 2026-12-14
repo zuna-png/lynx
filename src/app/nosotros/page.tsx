@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Contenedor, CtaCierre, Ejemplo, FotoPendiente, TituloSeccion, btnSecundario } from "@/components/ui";
+import { Contenedor, CtaCierre, Ejemplo, TituloSeccion, btnSecundario } from "@/components/ui";
+import { Imagen } from "@/components/Imagen";
+import { medioPendiente } from "@/data/medios";
 import { CIFRAS } from "@/data/taller";
 
 export const metadata: Metadata = {
   title: "Nosotros",
   description:
-    "LYNX es un atelier de superficie sólida acrílica en Guadalajara: diseño sin límites, taller propio de termoformado e instalación certificada.",
+    "LYNX es un atelier de superficie sólida acrílica en Guadalajara: diseño sin límites, taller propio de termoformado y postformado e instalación certificada.",
 };
 
 // Los cinco pilares competitivos del manual de marca.
@@ -15,7 +17,7 @@ const PILARES = [
   { titulo: "Termoformado sin límites", texto: "Curvamos, moldeamos y unimos el material para lograr piezas monolíticas." },
   { titulo: "Durabilidad y reparación", texto: "Más resistente que la piedra natural y reparable en sitio sin dejar huella." },
   { titulo: "Oficio artesanal", texto: "Taller especializado e instaladores propios: cero defectos en obra." },
-  { titulo: "Respeto al distribuidor", texto: "Cero venta directa o cotizaciones paralelas. Respuesta en 48 horas o menos." },
+  { titulo: "Respeto al distribuidor", texto: "Cada proyecto se atiende a través de un distribuidor autorizado. Cotización en 48 horas." },
 ];
 
 export default function Nosotros() {
@@ -32,7 +34,7 @@ export default function Nosotros() {
               curvas, continuas y perfectamente higiénicas.
             </p>
           </div>
-          <FotoPendiente descripcion="equipo de LYNX en el taller" className="aspect-[4/3]" />
+          <Imagen medio={medioPendiente("equipo de LYNX en el taller")} proporcion="4/3" />
         </div>
       </Contenedor>
 
@@ -99,6 +101,7 @@ export default function Nosotros() {
       </section>
 
       <CtaCierre
+        principal="cotizar"
         titulo="Trabajemos en su próximo proyecto"
         texto="Cuéntenos qué necesita y lo canalizamos con su distribuidor autorizado."
       />

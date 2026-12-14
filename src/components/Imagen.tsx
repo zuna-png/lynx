@@ -59,10 +59,10 @@ export function Imagen({
       role="img"
       aria-label={medio.alt}
       data-pendiente={medio.pendiente}
-      className={clases}
+      className={oscuro ? `${clases} ring-1 ring-inset ring-blanco/10` : clases}
       style={{
         background: oscuro
-          ? "linear-gradient(150deg, #1F2428 0%, #2B3238 60%, #1F2428 100%)"
+          ? "linear-gradient(150deg, #2B3238 0%, #3A434A 60%, #2B3238 100%)"
           : "linear-gradient(150deg, #DCE3E6 0%, #F7F9FA 55%, #D6E6E7 100%)",
       }}
     >
@@ -71,7 +71,7 @@ export function Imagen({
           d="M0 95 H70 C90 95 88 40 120 40 H200"
           fill="none"
           stroke={oscuro ? "#FFFFFF" : "#0E5C66"}
-          strokeOpacity={oscuro ? 0.1 : 0.14}
+          strokeOpacity={oscuro ? 0.16 : 0.14}
           strokeWidth="1.2"
         />
       </svg>

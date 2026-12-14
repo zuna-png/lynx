@@ -4,7 +4,6 @@ import type { Proyecto } from "@/data/proyectos";
 import { aplicacionPorSlug } from "@/data/aplicaciones";
 import { medioPendiente } from "@/data/medios";
 import { Imagen } from "./Imagen";
-import { VideoLoop } from "./VideoLoop";
 
 /* Botones: primario (acento) y secundario (contorno). */
 const BASE = "inline-flex items-center justify-center min-h-[52px] px-7 rounded-full font-medium transition-colors";
@@ -40,21 +39,6 @@ export function Ejemplo({ className = "" }: { className?: string }) {
       Ejemplo
     </span>
   );
-}
-
-/** @deprecated usar Imagen o VideoLoop */
-export function FotoPendiente({
-  descripcion,
-  className = "",
-  video = false,
-}: {
-  descripcion: string;
-  className?: string;
-  tono?: string;
-  video?: boolean;
-}) {
-  const medio = medioPendiente(descripcion);
-  return video ? <VideoLoop medio={medio} className={className} /> : <Imagen medio={medio} className={className} />;
 }
 
 export function TarjetaProyecto({ p }: { p: Proyecto }) {

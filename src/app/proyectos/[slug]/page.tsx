@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Contenedor, CtaCierre, Ejemplo, FotoPendiente, TarjetaProyecto, TituloSeccion } from "@/components/ui";
+import { Contenedor, CtaCierre, Ejemplo, TarjetaProyecto, TituloSeccion } from "@/components/ui";
+import { Imagen } from "@/components/Imagen";
+import { medioPendiente } from "@/data/medios";
 import { PROYECTOS, proyectoPorSlug } from "@/data/proyectos";
 import { aplicacionPorSlug } from "@/data/aplicaciones";
 
@@ -48,7 +50,7 @@ export default async function ProyectoPagina({ params }: Props) {
         </div>
         <p className="mt-5 max-w-[40rem] text-lg sm:text-xl text-grafito-suave">{p.resumen}</p>
 
-        <FotoPendiente descripcion={p.fotos[0]} className="mt-12 aspect-[16/9] sm:aspect-[21/9]" />
+        <Imagen medio={medioPendiente(p.fotos[0])} prioridad className="mt-12 aspect-[4/3] sm:aspect-[21/9]" />
 
         <div className="mt-16 grid gap-14 lg:grid-cols-[1fr_1.8fr]">
           <dl className="border-t border-niebla self-start">
@@ -83,7 +85,7 @@ export default async function ProyectoPagina({ params }: Props) {
         {p.fotos.length > 1 && (
           <div className="mt-16 grid gap-6 sm:grid-cols-2">
             {p.fotos.slice(1).map((f) => (
-              <FotoPendiente key={f} descripcion={f} className="aspect-[4/3]" />
+              <Imagen key={f} medio={medioPendiente(f)} proporcion="4/3" sizes="(min-width: 640px) 50vw, 100vw" />
             ))}
           </div>
         )}
@@ -104,7 +106,8 @@ export default async function ProyectoPagina({ params }: Props) {
 
       <CtaCierre
         titulo="¿Un proyecto parecido?"
-        texto="Cuéntenos qué necesita. Lo canalizamos con su distribuidor autorizado y recibe cotización en 48 horas o menos."
+        texto="Cuéntenos qué necesita. Su distribuidor autorizado le entrega la cotización en 48 horas."
+        principal="cotizar"
       />
     </>
   );

@@ -1,3 +1,7 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+
 /**
  * Corte técnico de una cubierta de superficie sólida: zoclo curvo, cubierta,
  * lavabo integrado y canto termoformado. Todo es UN solo trazo cerrado:
@@ -31,8 +35,31 @@ const COTAS: Cota[] = [
 ];
 
 export default function CortePieza({ className = "" }: { className?: string }) {
+  const ref = useRef<SVGSVGElement>(null);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (typeof IntersectionObserver === "undefined") {
+      el.classList.add("corte-activo");
+      return;
+    }
+    const obs = new IntersectionObserver(
+      (entradas) => {
+        if (entradas.some((e) => e.isIntersecting)) {
+          el.classList.add("corte-activo");
+          obs.disconnect();
+        }
+      },
+      { threshold: 0.35 },
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
+
   return (
     <svg
+      ref={ref}
       viewBox="0 0 640 430"
       className={className}
       role="img"

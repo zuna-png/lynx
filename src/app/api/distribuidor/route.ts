@@ -8,7 +8,14 @@ import { validarDistribuidor, type SolicitudDistribuidor } from "@/lib/distribui
 export async function POST(req: Request) {
   let s: SolicitudDistribuidor;
   try {
-    s = (await req.json()) as SolicitudDistribuidor;
+    const body: unknown = await req.json();
+    if (!body || typeof body !== "object" || Array.isArray(body)) {
+      return NextResponse.json({ ok: false, error: "Solicitud inválida." }, { status: 400 });
+    }
+    // Solo texto y booleanos; cualquier otro tipo se trata como vacío.
+    s = Object.fromEntries(
+      Object.entries(body).map(([k, v]) => [k, typeof v === "string" || typeof v === "boolean" ? v : ""]),
+    ) as unknown as SolicitudDistribuidor;
   } catch {
     return NextResponse.json({ ok: false, error: "Solicitud inválida." }, { status: 400 });
   }
@@ -27,7 +34,7 @@ export async function POST(req: Request) {
         PHONE: [{ VALUE: s.telefono, VALUE_TYPE: "WORK" }],
         SOURCE_DESCRIPTION: TIPO_SOLICITUD.altaDistribuidor,
         ...(idDireccionComercial() ? { ASSIGNED_BY_ID: idDireccionComercial() } : {}),
-        COMMENTS: [`Giro: ${s.giro}`, `Zona: ${s.ciudad}, ${s.estado}`, s.mensaje && `Mensaje: ${s.mensaje}`]
+        COMMENTS: [`Giro: ${s.giro}`, `Zona: ${s.ciudad}, ${s.estado}`, s.mensaje?.trim() && `Mensaje: ${s.mensaje.trim()}`]
           .filter(Boolean)
           .join("\n"),
       },

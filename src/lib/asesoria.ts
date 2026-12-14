@@ -44,16 +44,16 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 export function validar(s: SolicitudAsesoria): Errores {
   const e: Errores = {};
   if (s.necesidad !== "cotizacion" && s.necesidad !== "asesoria") e.necesidad = "Indíquenos qué necesita.";
-  if (s.nombre.trim().length < 2) e.nombre = "Escriba su nombre.";
-  if (!PERFILES.includes(s.perfil as (typeof PERFILES)[number])) e.perfil = "Elija la opción que mejor lo describe.";
-  if (!EMAIL_RE.test(s.email.trim())) e.email = "Escriba un correo válido, por ejemplo nombre@despacho.com.";
-  if (s.telefono.replace(/\D/g, "").length < 10) e.telefono = "Escriba un teléfono de 10 dígitos.";
-  if (!ESTADOS.includes(s.estado)) e.estado = "Elija el estado donde está el proyecto.";
+  if ((s.nombre ?? "").trim().length < 2) e.nombre = "Escriba su nombre.";
+  if (!PERFILES.includes((s.perfil ?? "") as (typeof PERFILES)[number])) e.perfil = "Elija la opción que mejor lo describe.";
+  if (!EMAIL_RE.test((s.email ?? "").trim())) e.email = "Escriba un correo válido, por ejemplo nombre@despacho.com.";
+  if ((s.telefono ?? "").replace(/\D/g, "").length < 10) e.telefono = "Escriba un teléfono de 10 dígitos.";
+  if (!ESTADOS.includes(s.estado ?? "")) e.estado = "Elija el estado donde está el proyecto.";
   if (!APLICACIONES.some((a) => a.slug === s.aplicacion)) e.aplicacion = "Elija el tipo de proyecto.";
-  if (s.tieneDistribuidor === "") e.tieneDistribuidor = "Indíquenos si ya trabaja con un distribuidor.";
+  if (s.tieneDistribuidor !== "si" && s.tieneDistribuidor !== "no") e.tieneDistribuidor = "Indíquenos si ya trabaja con un distribuidor.";
   if (s.tieneDistribuidor === "si" && !DISTRIBUIDORES.some((d) => d.id === s.distribuidorId))
     e.distribuidorId = "Elija su distribuidor.";
-  if (!s.privacidad) e.privacidad = "Necesitamos su autorización para contactarlo.";
+  if (s.privacidad !== true) e.privacidad = "Necesitamos su autorización para contactarlo.";
   return e;
 }
 

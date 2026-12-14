@@ -56,7 +56,6 @@ export const APLICACIONES: Aplicacion[] = [
       "Cubiertas para muebles de consultorio",
       "Estaciones de clínicas estéticas",
       "Bancas y mobiliario para spas",
-      "Cubiertas para consultorios",
     ],
   },
   {

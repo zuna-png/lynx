@@ -6,7 +6,7 @@ import { PROYECTOS } from "@/data/proyectos";
 
 export const metadata: Metadata = {
   title: "Proyectos",
-  description: "Proyectos de superficie sólida termoformada e instalada por LYNX: salud, residencial, corporativo, hospitality y educación.",
+  description: "Proyectos de superficie sólida fabricados en nuestro taller e instalados por nuestro equipo: salud, hoteles y restaurantes, residencial, corporativo y comercial.",
 };
 
 export default function Proyectos() {
@@ -17,7 +17,7 @@ export default function Proyectos() {
           Proyectos
         </h1>
         <p className="mt-6 max-w-[40rem] text-lg sm:text-xl text-grafito-suave">
-          Piezas termoformadas en nuestro taller e instaladas por nuestro equipo.
+          Elementos fabricados en nuestro taller e instalados por nuestro equipo.
         </p>
         <div className="mt-12">
           <FiltroProyectos
@@ -28,8 +28,8 @@ export default function Proyectos() {
       </Contenedor>
 
       <CtaCierre
-        titulo="El siguiente proyecto puede ser el suyo"
-        texto="Cuéntenos qué necesita y lo canalizamos con su distribuidor autorizado."
+        titulo="¡El próximo proyecto puede ser el mío!"
+        texto="Cuéntenos qué tiene en mente y lo asesoramos en cada etapa."
       />
     </>
   );

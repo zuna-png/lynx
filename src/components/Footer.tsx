@@ -16,7 +16,6 @@ export default function Footer() {
             <Logo className="h-7 w-auto text-blanco" />
             <p className="mt-6 text-alba/75">
               LYNX atiende cada proyecto a través de su distribuidor autorizado.
-              Nunca cotizamos por fuera del canal.
             </p>
             <p className="mt-4 text-alba/75">{TIEMPO_COTIZACION}.</p>
           </div>

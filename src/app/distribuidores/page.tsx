@@ -1,32 +1,33 @@
 import type { Metadata } from "next";
 import Localizador from "@/components/Localizador";
 import FormularioDistribuidor from "@/components/FormularioDistribuidor";
-import { Contenedor, Ejemplo, TituloSeccion } from "@/components/ui";
+import Link from "next/link";
+import { Contenedor, Ejemplo, TituloSeccion, btnPrimario } from "@/components/ui";
 import { DISTRIBUIDORES } from "@/data/distribuidores";
 
 export const metadata: Metadata = {
   title: "Distribuidores",
   description:
-    "Encuentre a su distribuidor autorizado LYNX o conviértase en uno. Canal 100% protegido: LYNX nunca cotiza por fuera del distribuidor.",
+    "Encuentre a su distribuidor autorizado LYNX o conviértase en uno. Cotización en 48 horas a través de nuestra red de distribuidores.",
 };
 
 // Del manual: pilar 5 (respeto y blindaje institucional al distribuidor).
 const BENEFICIOS = [
   {
     titulo: "Canal 100% protegido",
-    texto: "LYNX nunca cotiza ni contacta a su cliente por fuera de usted. Cada solicitud que llega por la web se le asigna.",
+    texto: "LYNX nunca cotiza ni contacta a su cliente por fuera. Cada solicitud que ingresa por nuestro sitio web se canaliza directamente con usted.",
   },
   {
-    titulo: "Cotización en 48 horas o menos",
-    texto: "Respuesta técnica y de precio rápida para que usted cierre antes que la competencia.",
+    titulo: "Cotización en máximo 48 horas",
+    texto: "Respuesta técnica y comercial ágil para respaldar su propuesta y fortalecer su cierre frente a otras opciones del mercado.",
   },
   {
-    titulo: "Fechas reales",
-    texto: "Confirmación de fecha de entrega en máximo 2 días hábiles, y un solo contacto para dar seguimiento.",
+    titulo: "Fechas de entrega definidas",
+    texto: "Confirmación de programación en un máximo de 2 días hábiles y un único ejecutivo asignado para dar seguimiento puntual a cada pedido.",
   },
   {
     titulo: "Instalación certificada",
-    texto: "Nuestros instaladores entregan la obra con acabado monolítico. Su cliente queda satisfecho y usted también.",
+    texto: "Nuestros propios especialistas entregan la obra con acabado monolítico, respaldando la satisfacción de su cliente y el prestigio de su firma.",
   },
 ];
 
@@ -37,11 +38,11 @@ export default function Distribuidores() {
         <div className="grid gap-12 lg:grid-cols-[1fr_1.3fr] lg:items-start">
           <div>
             <h1 className="text-[clamp(2.25rem,5vw,4.25rem)] font-semibold leading-[1.02] tracking-[-0.025em]">
-              Encuentre a su distribuidor
+              Encontrar un distribuidor
             </h1>
             <p className="mt-6 max-w-[34rem] text-lg sm:text-xl text-grafito-suave">
-              Atendemos cada proyecto a través de un distribuidor autorizado. Él cotiza, factura y da seguimiento;
-              nosotros fabricamos e instalamos.
+              Atendemos cada proyecto a través de nuestra red de distribuidores autorizados. Ellos gestionan la cotización,
+              facturación y seguimiento comercial; nuestro equipo ejecuta la fabricación e instalación en obra.
             </p>
           </div>
           <Localizador />
@@ -74,6 +75,25 @@ export default function Distribuidores() {
         </Contenedor>
       </section>
 
+      {/* Ya soy distribuidor */}
+      <section aria-labelledby="ya-distribuidor" className="mt-28">
+        <Contenedor>
+          <div className="grid gap-8 rounded-cove bg-bruma px-8 py-12 sm:px-14 lg:grid-cols-2 lg:items-center">
+            <div>
+              <h2 id="ya-distribuidor" className="text-[clamp(1.875rem,3.6vw,2.75rem)] font-semibold leading-[1.08] tracking-[-0.02em]">
+                ¿Ya es distribuidor LYNX?
+              </h2>
+              <p className="mt-4 text-lg text-grafito-suave max-w-[34rem]">
+                Solicite la cotización técnica del proyecto de su cliente. Respuesta en 48 horas, directo con nuestro equipo comercial.
+              </p>
+            </div>
+            <div className="lg:justify-self-end">
+              <Link href="/cotizar/distribuidor" className={btnPrimario}>Soy distribuidor: solicitar cotización</Link>
+            </div>
+          </div>
+        </Contenedor>
+      </section>
+
       {/* Sea distribuidor */}
       <section id="sea-distribuidor" aria-labelledby="sea-distribuidor-titulo" className="mt-28 scroll-mt-24 bg-blanco py-24">
         <Contenedor>
@@ -81,9 +101,9 @@ export default function Distribuidores() {
             <div>
               <TituloSeccion
                 id="sea-distribuidor-titulo"
-                intro="Si vende acabados, cocinas, baños o proyectos institucionales, sume la superficie sólida termoformada a su oferta."
+                intro="Si ya comercializa acabados arquitectónicos, cocinas, sanitarios o proyectos institucionales, sume a su portafolio superficie sólida postformada y termoformada de alta precisión."
               >
-                Sea distribuidor LYNX
+                Quiero ser distribuidor LYNX
               </TituloSeccion>
               <ul className="mt-10 space-y-8">
                 {BENEFICIOS.map((b) => (

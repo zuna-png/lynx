@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import CortePieza from "@/components/CortePieza";
 import { Contenedor, CtaCierre, Ejemplo, TituloSeccion, btnSecundario } from "@/components/ui";
+import { Imagen } from "@/components/Imagen";
 import { DATOS_TECNICOS } from "@/data/materiales";
+import { MEDIOS } from "@/data/medios";
 
 export const metadata: Metadata = {
   title: "Qué es la superficie sólida",
@@ -27,7 +29,7 @@ const RAZONES = [
   },
   {
     titulo: "Libertad de forma",
-    texto: "Al calentarse, el material se vuelve flexible y se curva sobre un molde. Al enfriarse conserva la forma con la misma resistencia.",
+    texto: "Con calor, el material se moldea sobre matrices a medida (termoformado). Con uniones de adhesivo especializado, se arma y se le da forma (postformado). En ambos casos conserva su resistencia.",
   },
   {
     titulo: "Continuidad",
@@ -35,7 +37,7 @@ const RAZONES = [
   },
   {
     titulo: "Vida larga",
-    texto: "El color atraviesa todo el espesor. Un rayón o una quemadura leve se lija y desaparece, sin cambiar la pieza.",
+    texto: "El color atraviesa todo el espesor. Rayones y golpes se lijan y pulen sin cambiar la pieza: es reparable en el 99 % de los casos.",
   },
 ];
 
@@ -46,11 +48,12 @@ export default function SuperficieSolida() {
         <div className="grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:items-center">
           <div>
             <h1 className="text-[clamp(2.25rem,5vw,4.25rem)] font-semibold leading-[1.02] tracking-[-0.025em]">
-              Qué es la superficie sólida
+              ¿Qué es la superficie sólida?
             </h1>
             <p className="mt-6 max-w-[38rem] text-lg sm:text-xl text-grafito-suave">
-              Un material de resina acrílica y cargas minerales, homogéneo en todo su espesor. Se corta como
-              madera, se curva con calor y se une sin juntas visibles.
+              Es el material que resulta de una mezcla homogénea de resina acrílica y cargas minerales. Por su nula
+              porosidad es higiénica y de fácil mantenimiento. Se trabaja con herramienta similar a la de carpintería
+              y se moldea con calor.
             </p>
           </div>
           <div className="rounded-cove bg-blanco p-6 sm:p-10">
@@ -67,6 +70,27 @@ export default function SuperficieSolida() {
               <li key={r.titulo} className="border-t-2 border-quirofano pt-5 max-w-xl">
                 <h3 className="font-display text-2xl font-medium">{r.titulo}</h3>
                 <p className="mt-3 text-grafito-suave">{r.texto}</p>
+              </li>
+            ))}
+          </ul>
+        </Contenedor>
+      </section>
+
+      <section aria-labelledby="macros" className="mt-28 bg-grafito py-24 text-alba">
+        <Contenedor>
+          <div className="max-w-3xl">
+            <h2 id="macros" className="text-[clamp(1.875rem,3.6vw,2.75rem)] font-semibold leading-[1.08] tracking-[-0.02em]">
+              Uniones que desaparecen
+            </h2>
+            <p className="mt-4 text-lg text-alba/75 max-w-[40rem]">
+              Tres detalles que solo logra una superficie sólida trabajada en taller.
+            </p>
+          </div>
+          <ul className="mt-12 grid gap-8 sm:grid-cols-3">
+            {MEDIOS.macros.map((m) => (
+              <li key={m.titulo}>
+                <Imagen medio={m} proporcion="1/1" tono="oscuro" sizes="(min-width: 640px) 33vw, 100vw" />
+                <p className="mt-4 font-display text-xl">{m.titulo}</p>
               </li>
             ))}
           </ul>

@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Contenedor, CtaCierre, FotoPendiente, TarjetaProyecto, TituloSeccion, btnPrimario } from "@/components/ui";
+import { Contenedor, CtaCierre, TarjetaProyecto, TituloSeccion, btnPrimario, btnSecundario } from "@/components/ui";
+import { Imagen } from "@/components/Imagen";
+import { MEDIOS } from "@/data/medios";
 import { APLICACIONES, aplicacionPorSlug } from "@/data/aplicaciones";
 import { PROYECTOS } from "@/data/proyectos";
 
@@ -32,22 +34,31 @@ export default async function AplicacionPagina({ params }: Props) {
           <span className="text-grafito">{a.titulo}</span>
         </nav>
 
-        <div className="mt-8 grid gap-12 lg:grid-cols-[1.2fr_1fr] lg:items-end">
-          <div>
-            <h1 className="text-[clamp(2.25rem,5vw,4.25rem)] font-semibold leading-[1.02] tracking-[-0.025em]">
-              {a.titular}
-            </h1>
-            <p className="mt-6 max-w-[38rem] text-lg sm:text-xl text-grafito-suave">{a.intro}</p>
-            <Link href={`/contacto?aplicacion=${a.slug}`} className={`${btnPrimario} mt-10`}>
-              Agende asesoría para {a.titulo.toLowerCase()}
+        <div className="mt-8">
+          <h1 className="max-w-4xl text-[clamp(2.25rem,5vw,4.25rem)] font-semibold leading-[1.02] tracking-[-0.025em]">
+            {a.titular}
+          </h1>
+          <p className="mt-6 max-w-[38rem] text-lg sm:text-xl text-grafito-suave">{a.intro}</p>
+          <div className="mt-10 flex flex-wrap gap-3">
+            <Link href={`/contacto?aplicacion=${a.slug}`} className={btnPrimario}>
+              Agendar asesoría
+            </Link>
+            <Link href={`/cotizar?aplicacion=${a.slug}`} className={btnSecundario}>
+              Cotizar mi proyecto
             </Link>
           </div>
-          <FotoPendiente descripcion={`${a.piezas[0].toLowerCase()} en uso`} className="aspect-[4/3]" />
         </div>
+
+        <Imagen
+          medio={MEDIOS.sectores[a.slug]}
+          prioridad
+          sizes="100vw"
+          className="mt-12 aspect-[4/3] sm:aspect-[21/9]"
+        />
       </Contenedor>
 
       {/* Problema */}
-      <section className="mt-24 bg-blanco py-20">
+      <section className="mt-24 bg-grafito py-20 text-alba">
         <Contenedor>
           <p className="max-w-4xl font-display text-[clamp(1.5rem,3vw,2.25rem)] font-medium leading-[1.25] tracking-[-0.015em]">
             {a.problema}
@@ -74,7 +85,7 @@ export default async function AplicacionPagina({ params }: Props) {
       <section aria-labelledby="piezas" className="mt-24">
         <Contenedor>
           <div className="grid gap-10 lg:grid-cols-[1fr_1.6fr]">
-            <TituloSeccion id="piezas" intro="Las piezas que más fabricamos para este sector. Todas se hacen a medida.">
+            <TituloSeccion id="piezas" intro={a.piezasIntro}>
               Piezas que fabricamos
             </TituloSeccion>
             <ul className="grid sm:grid-cols-2 border-t border-niebla">
@@ -92,7 +103,7 @@ export default async function AplicacionPagina({ params }: Props) {
       {proyectos.length > 0 && (
         <section aria-labelledby="proyectos-sector" className="mt-24">
           <Contenedor>
-            <TituloSeccion id="proyectos-sector">Proyectos de {a.titulo.toLowerCase()}</TituloSeccion>
+            <TituloSeccion id="proyectos-sector">Proyectos en este sector</TituloSeccion>
             <div className="mt-10 grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
               {proyectos.map((p) => (
                 <TarjetaProyecto key={p.slug} p={p} />
@@ -103,8 +114,7 @@ export default async function AplicacionPagina({ params }: Props) {
       )}
 
       <CtaCierre
-        titulo={`¿Proyecto de ${a.titulo.toLowerCase()} en puerta?`}
-        texto="Revisamos sus planos con usted y con su distribuidor autorizado. Cotización en 48 horas o menos."
+        titulo="En conjunto con el distribuidor revisamos los planos de su proyecto para la entrega de cotización en 48 horas."
       />
     </>
   );

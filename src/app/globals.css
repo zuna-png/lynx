@@ -31,14 +31,22 @@
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
   animation: trazar 2.6s cubic-bezier(0.65, 0, 0.35, 1) 0.2s forwards;
+  animation-play-state: paused;
 }
 .corte-relleno {
   opacity: 0;
   animation: aparecer 0.9s ease-out 2.5s forwards;
+  animation-play-state: paused;
 }
 .corte-cota {
   opacity: 0;
   animation: aparecer 0.6s ease-out 3s forwards;
+  animation-play-state: paused;
+}
+.corte-activo .corte-linea,
+.corte-activo .corte-relleno,
+.corte-activo .corte-cota {
+  animation-play-state: running;
 }
 
 @keyframes trazar {

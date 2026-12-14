@@ -10,18 +10,23 @@ Referencias: `PLAN.md` (planeación completa) · `../files/contexto-LYNX.md` (ma
 
 Plan: `PLAN-TEXTOS-V2.md`. Decidido por el usuario: trato de **usted** en todo el sitio; se conservan las secciones y páginas que el .docx no menciona; cifras del taller siguen como "Ejemplo"; slugs nuevos `salud-bienestar`, `hoteles-restaurantes`, `residencial`, `corporativo-comercial` (sin redirecciones); solicitudes de distribuidor asignadas a Dirección Comercial.
 
-- [ ] Textos del .docx en todo el sitio (convertidos a usted)
-- [ ] CTA "Cotizar mi proyecto" (`/cotizar`) que enruta al distribuidor; "canal protegido" fuera de textos para cliente final
+- [x] Textos del .docx en todo el sitio (convertidos a usted)
+- [x] CTA "Cotizar mi proyecto" (`/cotizar`) que enruta al distribuidor; "canal protegido" fuera de textos para cliente final
 - [x] Solicitud de distribuidor separada (`/cotizar/distribuidor`), marcada distinto en Bitrix (`SOURCE_DESCRIPTION` "Web: cliente final" / "Web: distribuidor" / "Web: alta de distribuidor")
 - [x] Sistema de imagen: `public/medios/`, registro `src/data/medios.ts`, componentes `Imagen` y `VideoLoop` con marcador neutro
-- [ ] Hero a sangre, tarjetas de sector con foto, galería de proyectos, video del proceso, logotipos de marcas, macros del material, bandas oscuras
+- [ ] `VideoLoop` necesita la prop `llenar` (como `Imagen`) cuando llegue el video del Hero (`MEDIOS.heroVideo`); hoy el Hero solo usa `Imagen`
+- [ ] Miniaturas por pieza en las páginas de sector (cuando haya fotos)
+- [ ] Recursos muestra "Archivo pendiente" en 12 descargas (convención de fase 2): **no lanzar** mientras se vea; se quita sola al subir los PDF a `public/descargas/`
+- [ ] Hero: el .docx pide "Agendar asesoría – Ver proyectos – Contactar por WhatsApp" y la nota en rojo sugiere **agregar** "Cotizar mi proyecto". Hoy falta "Agendar asesoría" en el Hero; propuesta: Cotizar (primario) + Agendar + Ver proyectos + WhatsApp (pendiente del OK del usuario)
+- [x] Hero a sangre, tarjetas de sector con foto, galería de proyectos, video del proceso, logotipos de marcas, macros del material, bandas oscuras
 
 ### Datos nuevos que hacen falta del cliente
+- [ ] Cifras del Taller (+20 años, 1,200 m², 15 instaladores, 48 horas): el cliente reescribió esa línea en el .docx ("taller de postformado", "tiempo máximo para entrega de cotización") pero no dice explícitamente que sean reales. Si el usuario lo toma como confirmación: `ejemplo: false` en `CIFRAS` (`src/data/taller.ts:38`); afecta Taller y Nosotros
 - [ ] ID de usuario en Bitrix de la Dirección Comercial → variable `B24_DIRECCION_COMERCIAL_ID` (también en Vercel)
 - [ ] ID de usuario en Bitrix de cada distribuidor (`bitrixUserId` en `distribuidores.ts`); mientras falte, sus leads quedan con Dirección Comercial
 - [ ] ¿Usan un campo propio o etiqueta en Bitrix para separar cliente / distribuidor? (hoy se distingue por título y `SOURCE_DESCRIPTION`)
 - [ ] Planos del distribuidor: esta ronda se piden como **liga** (Drive, Dropbox, WeTransfer). Adjuntar archivo requiere almacenamiento aparte (Vercel Blob o similar) por el límite de 4.5 MB de Vercel; decidir si vale la pena
-- [ ] Salud: el .docx lista "Cubiertas para muebles de consultorio" y "Cubiertas para consultorios"; ¿son la misma pieza?
+- [ ] Salud: el .docx lista "Cubiertas para muebles de consultorio" y "Cubiertas para consultorios"; ¿son la misma pieza? Propuesta: quitar "Cubiertas para consultorios" (duplica a la anterior) y avisar al cliente
 - [ ] Términos de garantía en PDF (el Taller ya enlaza a ellos)
 
 ### Fotos y videos a pedir (cada espacio ya existe en el sitio con su proporción)
@@ -107,6 +112,7 @@ Los archivos van en `public/medios/` y se dan de alta en `src/data/medios.ts` (c
 - [ ] Cambio de DNS en Cloudflare (**solo `@` y `www`**; no tocar `cotizador.` ni los MX de Rackspace)
 
 ## 🧹 Técnicos menores
+- [ ] Configurar ESLint (`npm run lint` hoy no tiene configuración)
 - [ ] Añadir `apple-icon.png` (Safari e iOS lo piden y hoy da 404)
 - [ ] Imagen Open Graph para compartir en redes
 - [ ] Sustituir el logotipo provisional cuando llegue el vector

@@ -33,9 +33,9 @@ export const PROCESO = [
   },
 ];
 
-/** ⚠ DE EJEMPLO. Pendiente del cliente. */
+/** Confirmadas por el cliente en WEB-LYNX.docx (dic 2026). */
 export const CIFRAS = {
-  ejemplo: true,
+  ejemplo: false,
   items: [
     { valor: "+20", etiqueta: "años transformando superficie sólida" },
     { valor: "1,200 m²", etiqueta: "de taller de postformado" },
