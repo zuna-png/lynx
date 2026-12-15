@@ -5,6 +5,7 @@ import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import { EMAIL } from "@/lib/contacto";
+import MigaDePanLd from "@/lib/MigaDePanLd";
 
 // Titulares: Mona Sans semiancha (wdth 112), técnica y refinada.
 const display = Mona_Sans({
@@ -22,15 +23,16 @@ const body = Hanken_Grotesk({
 });
 
 const SITIO = "https://www.lynxsurfaces.com";
+const LOGO = `${SITIO}/apple-icon`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITIO),
   title: {
-    default: "LYNX | Superficies sólidas acrílicas termoformadas e instaladas",
-    template: "%s | LYNX Superficies Sólidas",
+    default: "LYNX | Superficie sólida acrílica termoformada e instalada",
+    template: "%s | LYNX",
   },
-  description:
-    "Superficie sólida acrílica 100% higiénica y no porosa. LYNX termoforma e instala con equipo propio: acabado monolítico con juntas invisibles para salud, cocinas de lujo y espacios de alto tráfico.",
+  // La descripción vive en cada página (la portada la define en page.tsx) para
+  // que la 404 no herede la de la portada.
   keywords: [
     "superficie sólida acrílica",
     "termoformado",
@@ -47,8 +49,10 @@ export const metadata: Metadata = {
     description: "Diseño sin límites, superficies perfectas.",
     type: "website",
     locale: "es_MX",
-    url: SITIO,
+    siteName: "LYNX Superficies Sólidas",
+    url: "./",
   },
+  twitter: { card: "summary_large_image" },
 };
 
 // Solo datos confirmados. TODO: telephone y address cuando el cliente
@@ -58,10 +62,19 @@ const JSON_LD = {
   "@type": "Organization",
   name: "LYNX Superficies Sólidas",
   url: SITIO,
+  logo: LOGO,
   email: EMAIL,
   areaServed: "MX",
   description:
     "Fabricación, termoformado e instalación de superficies sólidas acrílicas.",
+};
+
+const SITIO_JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "LYNX Superficies Sólidas",
+  url: SITIO,
+  inLanguage: "es-MX",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -72,6 +85,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }}
         />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(SITIO_JSON_LD) }}
+        />
+        <MigaDePanLd />
         <a
           href="#contenido"
           className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-blanco focus:px-4 focus:py-2 focus:rounded-md"

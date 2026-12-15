@@ -41,6 +41,35 @@ export type Errores = Partial<Record<keyof SolicitudAsesoria, string>>;
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+/** Largo máximo por campo (compartido por formulario y servidor). */
+export const LIMITES_ASESORIA = {
+  necesidad: 20,
+  nombre: 100,
+  empresa: 120,
+  perfil: 60,
+  email: 254,
+  telefono: 30,
+  estado: 80,
+  aplicacion: 60,
+  etapa: 60,
+  m2: 20,
+  mensaje: 2000,
+  tieneDistribuidor: 3,
+  distribuidorId: 60,
+  sitio: 200,
+} as const;
+
+/** Errores "Use máximo N caracteres." para los campos de texto que pasen su límite. */
+export function largosExcedidos<T extends object>(s: T, limites: Partial<Record<keyof T, number>>) {
+  const e: Partial<Record<keyof T, string>> = {};
+  for (const k of Object.keys(limites) as (keyof T)[]) {
+    const v = s[k];
+    const max = limites[k] as number;
+    if (typeof v === "string" && v.length > max) e[k] = `Use máximo ${max} caracteres.`;
+  }
+  return e;
+}
+
 export function validar(s: SolicitudAsesoria): Errores {
   const e: Errores = {};
   if (s.necesidad !== "cotizacion" && s.necesidad !== "asesoria") e.necesidad = "Indíquenos qué necesita.";
@@ -53,8 +82,10 @@ export function validar(s: SolicitudAsesoria): Errores {
   if (s.tieneDistribuidor !== "si" && s.tieneDistribuidor !== "no") e.tieneDistribuidor = "Indíquenos si ya trabaja con un distribuidor.";
   if (s.tieneDistribuidor === "si" && !DISTRIBUIDORES.some((d) => d.id === s.distribuidorId))
     e.distribuidorId = "Elija su distribuidor.";
+  if ((s.etapa ?? "").trim() && !ETAPAS.includes(s.etapa.trim() as (typeof ETAPAS)[number]))
+    e.etapa = "Elija una de las etapas de la lista.";
   if (s.privacidad !== true) e.privacidad = "Necesitamos su autorización para contactarlo.";
-  return e;
+  return { ...e, ...largosExcedidos(s, LIMITES_ASESORIA) };
 }
 
 /** Decide quién atiende: el distribuidor elegido, el de la zona o la Dirección Comercial. */

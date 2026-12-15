@@ -1,5 +1,4 @@
 import type { MetadataRoute } from "next";
-import { PAGINAS } from "@/lib/paginas";
 import { APLICACIONES } from "@/data/aplicaciones";
 import { PROYECTOS } from "@/data/proyectos";
 
@@ -21,7 +20,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "nosotros",
     "contacto",
     "cotizar",
-    ...Object.keys(PAGINAS),
   ];
   return rutas.map((ruta) => ({ url: ruta ? `${BASE}/${ruta}` : BASE, lastModified: new Date() }));
 }

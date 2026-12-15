@@ -20,6 +20,13 @@ const PROPIEDADES = [
 ];
 
 
+export const metadata: import("next").Metadata = {
+  title: { absolute: "LYNX | Superficie sólida acrílica termoformada e instalada" },
+  description:
+    "Superficie sólida acrílica higiénica y no porosa. LYNX termoforma e instala con equipo propio piezas monolíticas con juntas invisibles para salud y cocinas.",
+  alternates: { canonical: "/" },
+};
+
 export default function Inicio() {
   const destacados = PROYECTOS.filter((p) => p.destacado).slice(0, 3);
 
@@ -28,9 +35,9 @@ export default function Inicio() {
       <Hero />
 
       {/* Qué es */}
-      <section aria-labelledby="que-es" className="mt-28">
+      <section aria-labelledby="que-es" className="seccion">
         <Contenedor>
-          <div className="grid items-center gap-12 lg:grid-cols-2">
+          <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-12">
             <div>
               <h2 id="que-es" className="text-[clamp(1.875rem,3.6vw,2.75rem)] font-semibold leading-[1.08] tracking-[-0.02em]">
                 ¿Qué es la superficie sólida?
@@ -39,12 +46,12 @@ export default function Inicio() {
                 Es el material que resulta de una mezcla homogénea de resina acrílica y cargas minerales. Por su nula porosidad es higiénica y de fácil mantenimiento. Se trabaja con herramienta similar a la de carpintería y se moldea con calor. Permite unir piezas y tarjas o lavabos de forma continua. Reparable en el 99 % de los casos.
               </p>
             </div>
-            <div className="rounded-cove bg-blanco p-6 sm:p-10">
+            <div className="rounded-cove bg-blanco p-6 sm:p-8">
               <CortePieza className="w-full h-auto" />
             </div>
           </div>
           <PreguntaDestacada
-            className="mt-12"
+            className="tras-titulo"
             pregunta="¿Es el material adecuado para mi proyecto?"
             texto="Le ayudamos a definirlo revisando los planos de su proyecto. Sin compromiso."
           />
@@ -52,12 +59,15 @@ export default function Inicio() {
       </section>
 
       {/* Propiedades */}
-      <section aria-labelledby="propiedades" className="mt-28">
+      <section aria-labelledby="propiedades" className="seccion">
         <Contenedor>
-          <TituloSeccion id="propiedades" intro="Resina acrílica con cargas minerales para lograr diseños exclusivos y a la medida en ambientes de alto tráfico que requieren asepsia y fácil limpieza.">
+          <TituloSeccion
+            id="propiedades"
+            intro="Resina acrílica con cargas minerales para lograr diseños exclusivos y a la medida en ambientes de alto tráfico que requieren asepsia y fácil limpieza."
+          >
             Un material que actúa como una sola pieza
           </TituloSeccion>
-          <ul className="mt-12 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="tras-titulo grid gap-x-10 gap-y-6 sm:grid-cols-2">
             {PROPIEDADES.map((p) => (
               <li key={p.titulo} className="border-t-2 border-quirofano pt-5">
                 <h3 className="font-display text-2xl font-medium">{p.titulo}</h3>
@@ -66,19 +76,26 @@ export default function Inicio() {
               </li>
             ))}
           </ul>
-          <Boton href="/superficie-solida" variante="secundario" className="mt-12">
+          <Boton href="/superficie-solida" variante="secundario" className="mt-8 lg:mt-10">
             Conocer la superficie sólida
           </Boton>
         </Contenedor>
       </section>
 
       {/* Aplicaciones */}
-      <section aria-labelledby="aplicaciones" className="mt-28">
+      <section aria-labelledby="aplicaciones" className="seccion">
         <Contenedor>
           <TituloSeccion id="aplicaciones">Aplicaciones ideales para una superficie sin juntas</TituloSeccion>
-          <ul className="mt-10 grid gap-8 sm:grid-cols-2">
+          <p className="mt-4 text-[15px] text-grafito-suave sm:hidden">Deslice hacia la derecha para ver todas las aplicaciones.</p>
+          <div
+            role="region"
+            aria-label="Aplicaciones, desplazables en horizontal"
+            tabIndex={0}
+            className="tras-titulo -mx-6 overflow-x-auto px-6 sm:mx-0 sm:overflow-visible sm:px-0"
+          >
+          <ul className="flex snap-x snap-mandatory gap-4 pb-2 sm:grid sm:grid-cols-2 sm:gap-6 sm:pb-0 lg:grid-cols-4 lg:gap-5">
             {APLICACIONES.map((a) => (
-              <li key={a.slug}>
+              <li key={a.slug} className="w-[78vw] shrink-0 snap-start sm:w-auto">
                 <Link
                   href={`/aplicaciones/${a.slug}`}
                   className="group block rounded-cove focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-quirofano"
@@ -86,20 +103,21 @@ export default function Inicio() {
                   <div className="overflow-hidden rounded-[1.25rem]">
                     <Imagen
                       medio={MEDIOS.sectores[a.slug]}
-                      proporcion="4/3"
-                      className="transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                      sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+                      className="aspect-[3/2] lg:aspect-[4/5] transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
                     />
                   </div>
-                  <h3 className="mt-5 font-display text-2xl font-medium group-hover:text-quirofano transition-colors">
+                  <h3 className="mt-4 font-display text-xl lg:text-[1.375rem] font-medium group-hover:text-quirofano transition-colors">
                     {a.titulo}
                   </h3>
-                  <p className="mt-2 text-grafito-suave">{a.resumen}</p>
+                  <p className="mt-2 text-[15px] text-grafito-suave">{a.resumen}</p>
                 </Link>
               </li>
             ))}
           </ul>
+          </div>
           <PreguntaDestacada
-            className="mt-12"
+            className="tras-titulo"
             pregunta="Mi proyecto no encaja en ningún sector, ¿qué puedo hacer?"
             texto="Si se puede trazar, evaluamos su viabilidad técnica y analizamos la forma de materializarlo."
           />
@@ -107,22 +125,32 @@ export default function Inicio() {
       </section>
 
       {/* Proyectos destacados */}
-      <section aria-labelledby="proyectos" className="mt-28">
+      <section aria-labelledby="proyectos" className="seccion">
         <Contenedor>
           <div className="flex flex-wrap items-end justify-between gap-6">
             <TituloSeccion id="proyectos">Proyectos</TituloSeccion>
             <Boton href="/proyectos" variante="secundario">Ver todos los proyectos</Boton>
           </div>
-          <div className="mt-10 grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
-            {destacados.map((p) => (
-              <TarjetaProyecto key={p.slug} p={p} />
-            ))}
+          <p className="mt-4 text-[15px] text-grafito-suave sm:hidden">Deslice hacia la derecha para ver los proyectos.</p>
+          <div
+            role="region"
+            aria-label="Proyectos destacados, desplazables en horizontal"
+            tabIndex={0}
+            className="tras-titulo -mx-6 overflow-x-auto px-6 sm:mx-0 sm:overflow-visible sm:px-0"
+          >
+            <ul className="flex snap-x snap-mandatory gap-4 pb-2 sm:grid sm:grid-cols-2 sm:gap-8 sm:pb-0 lg:grid-cols-3">
+              {destacados.map((p) => (
+                <li key={p.slug} className="w-[78vw] shrink-0 snap-start sm:w-auto">
+                  <TarjetaProyecto p={p} />
+                </li>
+              ))}
+            </ul>
           </div>
         </Contenedor>
       </section>
 
       {/* Proceso */}
-      <section aria-labelledby="proceso" className="mt-28 bg-grafito text-alba py-24">
+      <section aria-labelledby="proceso" className="banda bg-grafito text-alba">
         <Contenedor>
           <div className="max-w-3xl">
             <h2 id="proceso" className="text-[clamp(1.875rem,3.6vw,2.75rem)] font-semibold leading-[1.08] tracking-[-0.02em] text-blanco">
@@ -132,10 +160,11 @@ export default function Inicio() {
               El termoformado y el postformado exigen precisión casi escultórica. Por eso el mismo equipo corta, conforma, une e instala.
             </p>
           </div>
-          <VideoLoop medio={MEDIOS.procesoVideo} proporcion="16/9" tono="oscuro" className="mt-12" />
-          <ol className="mt-12 border-t border-blanco/15">
+          <div className="tras-titulo grid gap-8 lg:grid-cols-[1fr_1.05fr] lg:items-start lg:gap-12">
+          <VideoLoop medio={MEDIOS.procesoVideo} tono="oscuro" className="aspect-[21/9] lg:aspect-[4/3] lg:order-2" />
+          <ol className="border-t border-blanco/15 lg:order-1">
             {PROCESO.map((paso, i) => (
-              <li key={paso.titulo} className="grid grid-cols-[3rem_1fr] gap-4 border-b border-blanco/15 py-6">
+              <li key={paso.titulo} className="grid grid-cols-[3rem_1fr] gap-4 border-b border-blanco/15 py-4">
                 <span className="font-display text-2xl font-medium text-bruma tabular-nums">{i + 1}</span>
                 <div>
                   <h3 className="font-display text-xl font-medium text-blanco">{paso.titulo}</h3>
@@ -144,18 +173,19 @@ export default function Inicio() {
               </li>
             ))}
           </ol>
-          <Boton href="/taller" variante="oscuro-secundario" className="mt-10">
+          </div>
+          <Boton href="/taller" variante="oscuro-secundario" className="mt-8 lg:mt-10">
             Conocer el taller
           </Boton>
         </Contenedor>
       </section>
 
       {/* Materiales */}
-      <section aria-labelledby="materiales" className="mt-28">
+      <section aria-labelledby="materiales" className="tras-banda">
         <Contenedor>
           <TituloSeccion id="materiales">Dos líneas, cinco marcas</TituloSeccion>
-          <div className="mt-10 grid gap-6 lg:grid-cols-2">
-            <div className="rounded-cove bg-blanco p-8 sm:p-10">
+          <div className="tras-titulo grid gap-6 lg:grid-cols-2">
+            <div className="rounded-cove bg-blanco p-6 sm:p-8">
               <div className="flex items-start justify-between gap-3">
                 <h3 className="font-display text-2xl font-medium">{CONTRACT.titulo}</h3>
                 {CONTRACT.ejemplo && <Ejemplo />}
@@ -170,20 +200,20 @@ export default function Inicio() {
                 ))}
               </ul>
             </div>
-            <div className="rounded-cove bg-blanco p-8 sm:p-10">
+            <div className="rounded-cove bg-blanco p-6 sm:p-8">
               <div className="flex items-start justify-between gap-3">
                 <h3 className="font-display text-2xl font-medium">{CUSTOM.titulo}</h3>
                 {CUSTOM.ejemplo && <Ejemplo />}
               </div>
               <p className="mt-2 text-grafito-suave">{CUSTOM.resumen}</p>
-              <div className="mt-8 flex h-12 overflow-hidden rounded-full ring-1 ring-grafito/10" aria-hidden>
+              <div className="mt-6 flex h-12 overflow-hidden rounded-full ring-1 ring-grafito/10" aria-hidden>
                 {CUSTOM.muestra.map((hex) => (
                   <span key={hex} className="flex-1" style={{ background: hex }} />
                 ))}
               </div>
             </div>
           </div>
-          <div className="mt-10 flex flex-wrap items-center justify-between gap-6 border-t border-niebla pt-8">
+          <div className="mt-8 flex flex-wrap items-center justify-between gap-6 border-t border-niebla pt-8">
             <FilaMarcas marcas={MARCAS} />
             <Boton href="/materiales" variante="secundario">Ver colores y marcas</Boton>
           </div>

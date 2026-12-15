@@ -72,7 +72,7 @@ export function PreguntaDestacada({
   className?: string;
 }) {
   return (
-    <div className={`rounded-cove bg-bruma px-8 py-12 sm:px-14 grid gap-8 lg:grid-cols-2 lg:items-center ${className}`}>
+    <div className={`rounded-cove bg-bruma px-8 py-8 sm:px-12 sm:py-10 grid gap-6 lg:gap-8 lg:grid-cols-2 lg:items-center ${className}`}>
       <p className="font-display text-[clamp(1.5rem,3vw,2.25rem)] font-medium text-quirofano-oscuro">{pregunta}</p>
       <div>
         <p className="text-grafito-suave">{texto}</p>
@@ -88,18 +88,21 @@ export function CtaCierre({
   titulo,
   texto,
   principal = "asesoria",
+  trasBanda = false,
 }: {
   titulo: string;
   texto?: string;
   principal?: "asesoria" | "cotizar";
+  /** Úselo cuando la sección anterior es una banda de color. */
+  trasBanda?: boolean;
 }) {
   const asesoria = { href: "/contacto", etiqueta: "Agendar asesoría" };
   const cotizar = { href: "/cotizar", etiqueta: "Cotizar mi proyecto" };
   const [uno, dos] = principal === "cotizar" ? [cotizar, asesoria] : [asesoria, cotizar];
   return (
-    <section className="mt-28">
+    <section className={trasBanda ? "tras-banda" : "seccion"}>
       <Contenedor>
-        <div className="rounded-cove bg-quirofano text-blanco px-8 py-14 sm:px-14 sm:py-16 grid gap-8 lg:grid-cols-[1.4fr_1fr] lg:items-end">
+        <div className="rounded-cove bg-quirofano text-blanco px-8 py-12 sm:px-14 sm:py-14 grid gap-8 lg:grid-cols-[1.4fr_1fr] lg:items-end">
           <div>
             <h2 className="text-[clamp(1.875rem,3.6vw,2.75rem)] font-semibold leading-[1.08] tracking-[-0.02em]">{titulo}</h2>
             {texto && <p className="mt-4 text-lg text-blanco/80 max-w-[36rem]">{texto}</p>}

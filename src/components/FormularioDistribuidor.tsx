@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { ESTADOS } from "@/data/distribuidores";
-import { GIROS, validarDistribuidor, type ErroresDistribuidor, type SolicitudDistribuidor } from "@/lib/distribuidor";
+import { GIROS, LIMITES_DISTRIBUIDOR as MAX, validarDistribuidor, type ErroresDistribuidor, type SolicitudDistribuidor } from "@/lib/distribuidor";
 import { whatsappUrl } from "@/lib/whatsapp";
 import { Boton } from "./Boton";
 
@@ -67,7 +67,7 @@ export default function FormularioDistribuidor() {
   const texto = (k: "nombre" | "empresa" | "email" | "telefono" | "ciudad", label: string, extra: object = {}) => (
     <div>
       <label htmlFor={`d-${k}`} className="text-[15px] font-medium">{label}</label>
-      <input id={`d-${k}`} className={campo} value={s[k]} onChange={(e) => set(k, e.target.value)} {...extra} {...a11y(k)} />
+      <input id={`d-${k}`} maxLength={MAX[k]} className={campo} value={s[k]} onChange={(e) => set(k, e.target.value)} {...extra} {...a11y(k)} />
       <MsgError k={k} />
     </div>
   );
@@ -105,7 +105,7 @@ export default function FormularioDistribuidor() {
           <label htmlFor="d-mensaje" className="text-[15px] font-medium">
             Cuéntenos de su empresa <span className="font-normal text-grafito-suave">(opcional)</span>
           </label>
-          <textarea id="d-mensaje" rows={3} className={`${campo} py-3`} value={s.mensaje} onChange={(e) => set("mensaje", e.target.value)} />
+          <textarea id="d-mensaje" maxLength={MAX.mensaje} rows={3} className={`${campo} py-3`} value={s.mensaje} onChange={(e) => set("mensaje", e.target.value)} />
         </div>
       </div>
 
@@ -119,7 +119,8 @@ export default function FormularioDistribuidor() {
 
       {estado === "error" && (
         <p role="alert" className="mt-6 rounded-xl bg-red-50 px-4 py-3 text-[15px] text-red-800">
-          No pudimos enviar su solicitud. Revise los campos marcados o{" "}
+          No pudimos enviar su solicitud.{" "}
+          {Object.values(errores).some(Boolean) ? "Revise los campos marcados o" : "Intente de nuevo más tarde o"}{" "}
           <a href={whatsappUrl("Hola LYNX, me interesa ser distribuidor.")} target="_blank" rel="noopener noreferrer" className="underline">escríbanos por WhatsApp</a>.
         </p>
       )}

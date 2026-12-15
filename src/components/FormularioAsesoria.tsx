@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useState, type ReactNode } from "react";
 import { APLICACIONES } from "@/data/aplicaciones";
 import { DISTRIBUIDORES, ESTADOS } from "@/data/distribuidores";
-import { ETAPAS, NECESIDADES, PERFILES, validar, type Errores, type SolicitudAsesoria } from "@/lib/asesoria";
+import { ETAPAS, LIMITES_ASESORIA as MAX, NECESIDADES, PERFILES, validar, type Errores, type SolicitudAsesoria } from "@/lib/asesoria";
 import { TIEMPO_COTIZACION } from "@/lib/contacto";
 import { whatsappUrl } from "@/lib/whatsapp";
 import { Boton } from "./Boton";
@@ -131,10 +131,10 @@ export default function FormularioAsesoria({ necesidadInicial = "cotizacion" }: 
         <legend className="font-display text-xl font-medium">Sobre usted</legend>
         <div className="mt-5 grid gap-5 sm:grid-cols-2">
           <Campo id="nombre" label="Nombre" error={errores.nombre}>
-            <input id="nombre" autoComplete="name" className={campo} value={s.nombre} onChange={(e) => set("nombre", e.target.value)} {...a11y("nombre")} />
+            <input id="nombre" maxLength={MAX.nombre} autoComplete="name" className={campo} value={s.nombre} onChange={(e) => set("nombre", e.target.value)} {...a11y("nombre")} />
           </Campo>
           <Campo id="empresa" label="Despacho o empresa" opcional>
-            <input id="empresa" autoComplete="organization" className={campo} value={s.empresa} onChange={(e) => set("empresa", e.target.value)} />
+            <input id="empresa" maxLength={MAX.empresa} autoComplete="organization" className={campo} value={s.empresa} onChange={(e) => set("empresa", e.target.value)} />
           </Campo>
           <Campo id="perfil" label="¿Qué lo describe mejor?" error={errores.perfil}>
             <select id="perfil" className={campo} value={s.perfil} onChange={(e) => set("perfil", e.target.value)} {...a11y("perfil")}>
@@ -143,10 +143,10 @@ export default function FormularioAsesoria({ necesidadInicial = "cotizacion" }: 
             </select>
           </Campo>
           <Campo id="email" label="Correo" error={errores.email}>
-            <input id="email" type="email" autoComplete="email" inputMode="email" className={campo} value={s.email} onChange={(e) => set("email", e.target.value)} {...a11y("email")} />
+            <input id="email" maxLength={MAX.email} type="email" autoComplete="email" inputMode="email" className={campo} value={s.email} onChange={(e) => set("email", e.target.value)} {...a11y("email")} />
           </Campo>
           <Campo id="telefono" label="Teléfono o WhatsApp" error={errores.telefono}>
-            <input id="telefono" type="tel" autoComplete="tel" inputMode="tel" className={campo} value={s.telefono} onChange={(e) => set("telefono", e.target.value)} {...a11y("telefono")} />
+            <input id="telefono" maxLength={MAX.telefono} type="tel" autoComplete="tel" inputMode="tel" className={campo} value={s.telefono} onChange={(e) => set("telefono", e.target.value)} {...a11y("telefono")} />
           </Campo>
         </div>
       </fieldset>
@@ -173,12 +173,13 @@ export default function FormularioAsesoria({ necesidadInicial = "cotizacion" }: 
             </select>
           </Campo>
           <Campo id="m2" label="Superficie aproximada en m²" opcional>
-            <input id="m2" inputMode="decimal" className={campo} value={s.m2} onChange={(e) => set("m2", e.target.value)} />
+            <input id="m2" maxLength={MAX.m2} inputMode="decimal" className={campo} value={s.m2} onChange={(e) => set("m2", e.target.value)} />
           </Campo>
           <div className="sm:col-span-2">
             <Campo id="mensaje" label="Cuéntenos del proyecto" opcional>
               <textarea
                 id="mensaje"
+                maxLength={MAX.mensaje}
                 rows={4}
                 placeholder="Piezas, medidas, color o marca que tiene en mente, fecha de obra…"
                 className={`${campo} py-3`}

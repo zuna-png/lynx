@@ -5,9 +5,10 @@ import { DIRECCION, EMAIL, TELEFONO, TELEFONO_LEGIBLE } from "@/lib/contacto";
 import { whatsappUrl } from "@/lib/whatsapp";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/contacto" },
   title: "Agendar asesoría en superficies sólidas",
   description:
-    "Revisamos los planos de su proyecto con usted y con su distribuidor autorizado LYNX. Sin compromiso.",
+    "Le ayudamos a definir el material y la solución revisando los planos de su proyecto con su distribuidor autorizado LYNX y nuestro equipo. Sin compromiso.",
 };
 
 const PASOS = [
@@ -18,7 +19,7 @@ const PASOS = [
 
 export default function Contacto() {
   return (
-    <Contenedor className="pt-16 sm:pt-24">
+    <Contenedor className="inicio-pagina">
       <div className="grid gap-14 lg:grid-cols-[1fr_1.7fr]">
         <div>
           <h1 className="text-[clamp(2rem,5vw,4rem)] font-semibold leading-[1.02] tracking-[-0.025em]">

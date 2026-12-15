@@ -4,6 +4,7 @@ import { Boton } from "./Boton";
 /** Acceso a WhatsApp siempre visible. En móvil solo el ícono. */
 export default function FloatingWhatsApp() {
   return (
+    <aside aria-label="Contacto por WhatsApp">
     <Boton
       variante="flotante"
       href={whatsappUrl()}
@@ -17,5 +18,6 @@ export default function FloatingWhatsApp() {
       </svg>
       <span className="hidden sm:inline text-[15px]">Escríbanos por WhatsApp</span>
     </Boton>
+    </aside>
   );
 }

@@ -1,4 +1,5 @@
 import { ESTADOS } from "@/data/distribuidores";
+import { largosExcedidos } from "@/lib/asesoria";
 
 export const GIROS = [
   "Distribuidor de acabados",
@@ -21,6 +22,19 @@ export type SolicitudDistribuidor = {
   sitio: string; // honeypot
 };
 
+/** Largo máximo por campo (compartido por formulario y servidor). */
+export const LIMITES_DISTRIBUIDOR = {
+  nombre: 100,
+  empresa: 120,
+  giro: 60,
+  email: 254,
+  telefono: 30,
+  estado: 80,
+  ciudad: 80,
+  mensaje: 2000,
+  sitio: 200,
+} as const;
+
 export type ErroresDistribuidor = Partial<Record<keyof SolicitudDistribuidor, string>>;
 
 export function validarDistribuidor(s: SolicitudDistribuidor): ErroresDistribuidor {
@@ -33,5 +47,5 @@ export function validarDistribuidor(s: SolicitudDistribuidor): ErroresDistribuid
   if (!ESTADOS.includes(s.estado ?? "")) e.estado = "Elija su estado.";
   if ((s.ciudad ?? "").trim().length < 2) e.ciudad = "Escriba su ciudad.";
   if (s.privacidad !== true) e.privacidad = "Necesitamos su autorización para contactarlo.";
-  return e;
+  return { ...e, ...largosExcedidos(s, LIMITES_DISTRIBUIDOR) };
 }

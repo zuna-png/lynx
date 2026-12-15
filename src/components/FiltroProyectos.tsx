@@ -36,7 +36,7 @@ export default function FiltroProyectos({ proyectos, opciones }: { proyectos: Pr
         {visibles.length} {visibles.length === 1 ? "proyecto" : "proyectos"}
       </p>
 
-      <div className="mt-6 grid gap-x-8 gap-y-14 items-start sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-6 grid gap-x-8 gap-y-10 items-start sm:grid-cols-2 lg:grid-cols-3">
         {visibles.map((p, i) => (
           <Link
             key={p.slug}
@@ -55,7 +55,7 @@ export default function FiltroProyectos({ proyectos, opciones }: { proyectos: Pr
             </div>
             <div className="mt-4 flex items-start justify-between gap-3">
               <div>
-                <h3 className="font-display text-xl font-medium group-hover:text-quirofano transition-colors">{p.titulo}</h3>
+                <h2 className="font-display text-xl font-medium group-hover:text-quirofano transition-colors">{p.titulo}</h2>
                 <p className="mt-1 text-[15px] text-grafito-suave">
                   {sector.get(p.aplicacion)}, {p.ciudad}
                 </p>

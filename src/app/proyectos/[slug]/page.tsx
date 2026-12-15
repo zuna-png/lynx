@@ -17,7 +17,15 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = proyectoPorSlug((await params).slug);
-  return p ? { title: p.titulo, description: p.resumen } : {};
+  if (!p) return {};
+  const app = aplicacionPorSlug(p.aplicacion);
+  return {
+    title: p.titulo,
+    description: `${p.resumen} Proyecto de ${app?.titulo.toLowerCase() ?? "superficie sólida"} en ${p.ciudad}, fabricado e instalado por LYNX.`,
+    alternates: { canonical: `/proyectos/${p.slug}` },
+    // Los proyectos de ejemplo no se indexan.
+    ...(p.ejemplo ? { robots: { index: false, follow: true } } : {}),
+  };
 }
 
 export default async function ProyectoPagina({ params }: Props) {
@@ -37,7 +45,7 @@ export default async function ProyectoPagina({ params }: Props) {
 
   return (
     <>
-      <Contenedor className="pt-12 sm:pt-16">
+      <Contenedor className="inicio-pagina">
         <nav aria-label="Ruta" className="text-[15px] text-grafito-suave">
           <Link href="/proyectos" className="hover:text-grafito">Proyectos</Link>
           <span aria-hidden className="mx-2">/</span>
@@ -50,9 +58,9 @@ export default async function ProyectoPagina({ params }: Props) {
         </div>
         <p className="mt-5 max-w-[40rem] text-lg sm:text-xl text-grafito-suave">{p.resumen}</p>
 
-        <Imagen medio={medioPendiente(p.fotos[0])} prioridad className="mt-12 aspect-[4/3] sm:aspect-[21/9]" />
+        <Imagen medio={medioPendiente(p.fotos[0])} prioridad className="mt-10 aspect-[3/2] sm:aspect-[21/9]" />
 
-        <div className="mt-16 grid gap-14 lg:grid-cols-[1fr_1.8fr]">
+        <div className="mt-12 grid gap-10 lg:mt-16 lg:grid-cols-[1fr_1.8fr] lg:gap-14">
           <dl className="border-t border-niebla self-start">
             {ficha.map(([k, v]) => (
               <div key={k} className="grid grid-cols-[8rem_1fr] gap-4 border-b border-niebla py-4 text-[15px]">
@@ -83,7 +91,7 @@ export default async function ProyectoPagina({ params }: Props) {
         </div>
 
         {p.fotos.length > 1 && (
-          <div className="mt-16 grid gap-6 sm:grid-cols-2">
+          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:mt-16">
             {p.fotos.slice(1).map((f) => (
               <Imagen key={f} medio={medioPendiente(f)} proporcion="4/3" sizes="(min-width: 640px) 50vw, 100vw" />
             ))}
@@ -92,10 +100,10 @@ export default async function ProyectoPagina({ params }: Props) {
       </Contenedor>
 
       {relacionados.length > 0 && (
-        <section aria-labelledby="relacionados" className="mt-24">
+        <section aria-labelledby="relacionados" className="seccion">
           <Contenedor>
             <TituloSeccion id="relacionados">Más proyectos de {app.titulo.toLowerCase()}</TituloSeccion>
-            <div className="mt-10 grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="tras-titulo grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
               {relacionados.map((r) => (
                 <TarjetaProyecto key={r.slug} p={r} />
               ))}

@@ -7,6 +7,7 @@ import { MEDIOS } from "@/data/medios";
 import { CIFRAS, GARANTIAS_TALLER, PROCESO } from "@/data/taller";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/taller" },
   title: "Taller e instalación",
   description:
     "Del plano a la instalación, un proceso ejecutado íntegramente por nuestro equipo: corte, termoformado, postformado, unión, pulido e instalación certificada.",
@@ -15,7 +16,7 @@ export const metadata: Metadata = {
 export default function Taller() {
   return (
     <>
-      <Contenedor className="pt-16 sm:pt-24">
+      <Contenedor className="inicio-pagina">
         <h1 className="max-w-4xl text-[clamp(2.25rem,5vw,4.25rem)] font-semibold leading-[1.02] tracking-[-0.025em]">
           Del plano a la instalación, un proceso ejecutado íntegramente por nuestro equipo
         </h1>
@@ -25,13 +26,13 @@ export default function Taller() {
           la fidelidad exacta a los planos de su proyecto.
         </p>
 
-        <VideoLoop medio={MEDIOS.procesoVideo} className="mt-14 aspect-[16/9] sm:aspect-[21/9]" />
+        <VideoLoop medio={MEDIOS.procesoVideo} className="tras-titulo aspect-[16/9] sm:aspect-[21/9]" />
       </Contenedor>
 
       {/* Cifras */}
-      <section aria-label="El taller en números" className="mt-20">
+      <section aria-label="El taller en números" className="seccion">
         <Contenedor>
-          <ul className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4 border-t border-niebla pt-10">
+          <ul className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4 border-t border-niebla pt-8">
             {CIFRAS.items.map((c) => (
               <li key={c.etiqueta}>
                 <p className="font-display text-[clamp(2.25rem,4vw,3.25rem)] font-semibold tracking-[-0.02em] text-quirofano tabular-nums">{c.valor}</p>
@@ -44,18 +45,23 @@ export default function Taller() {
       </section>
 
       {/* Proceso detallado */}
-      <section aria-labelledby="proceso" className="mt-28">
+      <section aria-labelledby="proceso" className="seccion">
         <Contenedor>
           <TituloSeccion id="proceso">Así trabajamos</TituloSeccion>
-          <ol className="mt-12 space-y-16">
+          <ol className="tras-titulo border-t border-niebla">
             {PROCESO.map((paso, i) => (
-              <li key={paso.titulo} className="grid gap-8 lg:grid-cols-2 lg:items-center">
-                <div className={i % 2 ? "lg:order-2" : ""}>
-                  <p className="font-display text-5xl font-semibold text-quirofano tabular-nums">{i + 1}</p>
-                  <h3 className="mt-3 text-3xl font-semibold tracking-[-0.02em]">{paso.titulo}</h3>
-                  <p className="mt-4 text-lg text-grafito-suave max-w-[34rem]">{paso.detalle}</p>
+              <li
+                key={paso.titulo}
+                className="grid grid-cols-[2.5rem_1fr] items-start gap-x-4 gap-y-4 border-b border-niebla py-6 sm:grid-cols-[3rem_1fr_11rem] sm:gap-x-6 lg:grid-cols-[3.5rem_1fr_14rem] lg:gap-x-8"
+              >
+                <p className="font-display text-3xl font-semibold text-quirofano tabular-nums leading-none">{i + 1}</p>
+                <div>
+                  <h3 className="font-display text-xl font-medium lg:text-2xl">{paso.titulo}</h3>
+                  <p className="mt-2 text-grafito-suave max-w-[40rem]">{paso.detalle}</p>
                 </div>
-                <Imagen medio={MEDIOS.pasos[i]} proporcion="4/3" />
+                <div className="col-start-2 sm:col-start-3 sm:row-start-1 w-40 sm:w-full">
+                  <Imagen medio={MEDIOS.pasos[i]} proporcion="4/3" sizes="(min-width: 1024px) 14rem, 11rem" />
+                </div>
               </li>
             ))}
           </ol>
@@ -63,10 +69,10 @@ export default function Taller() {
       </section>
 
       {/* Garantías */}
-      <section aria-labelledby="garantias" className="mt-28 bg-blanco py-24">
+      <section aria-labelledby="garantias" className="banda bg-blanco">
         <Contenedor>
           <TituloSeccion id="garantias">Garantizamos</TituloSeccion>
-          <ul className="mt-12 grid gap-10 sm:grid-cols-3">
+          <ul className="tras-titulo grid gap-8 sm:grid-cols-3">
             {GARANTIAS_TALLER.map((g) => (
               <li key={g.titulo} className="border-t-2 border-quirofano pt-5">
                 <h3 className="font-display text-2xl font-medium">{g.titulo}</h3>
@@ -74,7 +80,7 @@ export default function Taller() {
               </li>
             ))}
           </ul>
-          <div className="mt-12 flex flex-wrap gap-3">
+          <div className="mt-8 lg:mt-10 flex flex-wrap gap-3">
             <Boton href="/recursos#garantia" variante="secundario">Términos de garantía</Boton>
             <Boton href="/proyectos" variante="secundario">Proyectos finalizados</Boton>
           </div>
@@ -82,6 +88,7 @@ export default function Taller() {
       </section>
 
       <CtaCierre
+        trasBanda
         titulo="¿La pieza que tengo en mente se puede hacer?"
         texto="Compártanos el diseño. Analizamos su geometría y definimos la solución de postformado y uniones para materializarla con exactitud."
       />

@@ -7,6 +7,7 @@ import { DATOS_TECNICOS } from "@/data/materiales";
 import { MEDIOS } from "@/data/medios";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/superficie-solida" },
   title: "Qué es la superficie sólida",
   description:
     "Superficie sólida acrílica: no porosa, termoformable, con juntas invisibles y reparable en sitio. Comparación con piedra natural y cuarzo.",
@@ -29,7 +30,7 @@ const RAZONES = [
   },
   {
     titulo: "Libertad de forma",
-    texto: "Con calor, el material se moldea sobre matrices a medida (termoformado). Con uniones de adhesivo especializado, se arma y se le da forma (postformado). En ambos casos conserva su resistencia.",
+    texto: "Con calor se moldea sobre matrices a medida. Con uniones se arma y postforma. Conserva su resistencia.",
   },
   {
     titulo: "Continuidad",
@@ -44,7 +45,7 @@ const RAZONES = [
 export default function SuperficieSolida() {
   return (
     <>
-      <Contenedor className="pt-16 sm:pt-24">
+      <Contenedor className="inicio-pagina">
         <div className="grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:items-center">
           <div>
             <h1 className="text-[clamp(2.25rem,5vw,4.25rem)] font-semibold leading-[1.02] tracking-[-0.025em]">
@@ -62,10 +63,10 @@ export default function SuperficieSolida() {
         </div>
       </Contenedor>
 
-      <section aria-labelledby="razones" className="mt-28">
+      <section aria-labelledby="razones" className="seccion">
         <Contenedor>
           <TituloSeccion id="razones">Por qué lo eligen arquitectos y hospitales</TituloSeccion>
-          <ul className="mt-12 grid gap-x-10 gap-y-12 sm:grid-cols-2">
+          <ul className="tras-titulo grid gap-x-10 gap-y-8 sm:grid-cols-2">
             {RAZONES.map((r) => (
               <li key={r.titulo} className="border-t-2 border-quirofano pt-5 max-w-xl">
                 <h3 className="font-display text-2xl font-medium">{r.titulo}</h3>
@@ -76,7 +77,7 @@ export default function SuperficieSolida() {
         </Contenedor>
       </section>
 
-      <section aria-labelledby="macros" className="mt-28 bg-grafito py-24 text-alba">
+      <section aria-labelledby="macros" className="banda bg-grafito text-alba">
         <Contenedor>
           <div className="max-w-3xl">
             <h2 id="macros" className="text-[clamp(1.875rem,3.6vw,2.75rem)] font-semibold leading-[1.08] tracking-[-0.02em]">
@@ -86,23 +87,33 @@ export default function SuperficieSolida() {
               Tres detalles que solo logra una superficie sólida trabajada en taller.
             </p>
           </div>
-          <ul className="mt-12 grid gap-8 sm:grid-cols-3">
+          <p className="mt-4 text-[15px] text-alba/75 sm:hidden">Deslice hacia la derecha para ver los tres detalles.</p>
+          <div
+            role="region"
+            aria-label="Detalles de uniones, desplazables en horizontal"
+            tabIndex={0}
+            className="tras-titulo -mx-6 overflow-x-auto px-6 sm:mx-0 sm:overflow-visible sm:px-0"
+          >
+          <ul
+            className="flex snap-x snap-mandatory gap-4 pb-2 sm:grid sm:grid-cols-3 sm:gap-6 sm:pb-0"
+          >
             {MEDIOS.macros.map((m) => (
-              <li key={m.titulo}>
-                <Imagen medio={m} proporcion="1/1" tono="oscuro" sizes="(min-width: 640px) 33vw, 100vw" />
-                <p className="mt-4 font-display text-xl">{m.titulo}</p>
+              <li key={m.titulo} className="w-[78%] shrink-0 snap-center sm:w-auto">
+                <Imagen medio={m} proporcion="4/3" tono="oscuro" sizes="(min-width: 640px) 33vw, 78vw" />
+                <p className="mt-3 font-display text-xl">{m.titulo}</p>
               </li>
             ))}
           </ul>
+          </div>
         </Contenedor>
       </section>
 
-      <section aria-labelledby="comparacion" className="mt-28">
+      <section aria-labelledby="comparacion" className="tras-banda">
         <Contenedor>
           <TituloSeccion id="comparacion" intro="Cada material tiene su lugar. Así se comparan en lo que importa para una cubierta.">
             Superficie sólida, piedra natural y cuarzo
           </TituloSeccion>
-          <div className="mt-10 overflow-x-auto rounded-[1.25rem] bg-blanco">
+          <div role="region" aria-label="Tabla comparativa, desplazable en horizontal" tabIndex={0} className="tras-titulo overflow-x-auto rounded-[1.25rem] bg-blanco">
             <table className="w-full min-w-[640px] text-left text-[15px]">
               <thead>
                 <tr className="border-b border-niebla">
@@ -127,14 +138,14 @@ export default function SuperficieSolida() {
         </Contenedor>
       </section>
 
-      <section aria-labelledby="datos" className="mt-28">
+      <section aria-labelledby="datos" className="seccion">
         <Contenedor>
           <div className="grid gap-10 lg:grid-cols-[1fr_1.6fr]">
             <div>
               <TituloSeccion id="datos" intro="Valores típicos de la categoría. Cada marca y color tiene su ficha técnica.">
                 Datos técnicos
               </TituloSeccion>
-              <Ejemplo className="mt-6" />
+              <Ejemplo className="mt-4" />
             </div>
             <dl className="border-t border-niebla">
               {DATOS_TECNICOS.map((d) => (
@@ -145,7 +156,7 @@ export default function SuperficieSolida() {
               ))}
             </dl>
           </div>
-          <Boton href="/materiales" variante="secundario" className="mt-12">Ver colores y marcas</Boton>
+          <Boton href="/materiales" variante="secundario" className="mt-8 lg:mt-10">Ver colores y marcas</Boton>
         </Contenedor>
       </section>
 

@@ -141,3 +141,16 @@ Los archivos van en `public/medios/` y se dan de alta en `src/data/medios.ts` (c
 13. ¿Muestras físicas para arquitectos? ¿Pasan por el distribuidor?
 14. ¿La venta de láminas en el e-commerce del grupo entra en este proyecto?
 15. ¿Se necesita versión en inglés?
+
+## Auditoría total (2026-12-14), rama `auditoria-total`
+
+Hecho: escala de espacios (`.seccion`, `.banda`, etc. en `globals.css`), marcadores más bajos y carruseles en móvil, SEO por página (canonical, OG, títulos ≤60, descripciones 120–160, noindex en ejemplos, BreadcrumbList/WebSite), seguridad de APIs (`src/app/api/_util.ts`: 400/403/413/415/422, saneo de líneas y BBCode, "Distribuidor NO verificado", 503 en producción sin webhook), encabezados de seguridad (CSP en Report-Only, HSTS sin includeSubDomains por `cotizador.` y Rackspace), aviso de privacidad en borrador con noindex, `[...slug]` y `paginas.ts` eliminados.
+
+Pendientes:
+- [ ] Aviso de privacidad definitivo: razón social, RFC, domicilio legal, responsable de datos, proveedor de CRM y revisión legal; luego quitar noindex y añadirlo al sitemap.
+- [ ] Activar la CSP en modo bloqueo cuando no haya violaciones (añadir dominios si entra analítica, con consentimiento).
+- [ ] Turnstile y límite de envíos por IP (requiere cuenta de Cloudflare) antes de poner `B24_WEBHOOK_URL`.
+- [ ] Decisiones del usuario: enlace de WhatsApp del Hero vs. flotante; 2ª pregunta destacada de la portada; cifras en Nosotros; Materiales/Recursos en el menú; ocultar Recursos sin descargas.
+- [ ] OK del cliente para 5 recortes de sus textos (cierre de sectores, intro de Taller, intro de Distribuidores, beneficio de distribuidor, intro de Propiedades) y versión corta del párrafo del Hero para móvil.
+- [ ] Verificación real de distribuidores en `/cotizar/distribuidor` (código o enlace firmado): decisión del usuario.
+- [ ] Vercel: `VERCEL_ENV` debe existir en el build para que `robots.txt` salga con `Allow`.

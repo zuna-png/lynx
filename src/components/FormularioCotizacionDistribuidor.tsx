@@ -5,6 +5,7 @@ import { useState } from "react";
 import { APLICACIONES } from "@/data/aplicaciones";
 import { DISTRIBUIDORES, ESTADOS } from "@/data/distribuidores";
 import {
+  LIMITES_COTIZACION_DISTRIBUIDOR as MAX,
   OTRO_DISTRIBUIDOR,
   validarCotizacionDistribuidor,
   type ErroresCotizacionDistribuidor,
@@ -88,7 +89,7 @@ export default function FormularioCotizacionDistribuidor() {
         {label}
         {opcional && <span className="font-normal text-grafito-suave"> (opcional)</span>}
       </label>
-      <input id={`cd-${k}`} className={campo} value={s[k]} onChange={(e) => set(k, e.target.value)} {...extra} {...a11y(k)} />
+      <input id={`cd-${k}`} maxLength={MAX[k]} className={campo} value={s[k]} onChange={(e) => set(k, e.target.value)} {...extra} {...a11y(k)} />
       {ayuda && <p className="mt-1.5 text-[14px] text-grafito-suave">{ayuda}</p>}
       <MsgError k={k} />
     </div>
@@ -159,7 +160,7 @@ export default function FormularioCotizacionDistribuidor() {
             <label htmlFor="cd-mensaje" className="text-[15px] font-medium">
               Comentarios<span className="font-normal text-grafito-suave"> (opcional)</span>
             </label>
-            <textarea id="cd-mensaje" rows={4} className={`${campo} py-3`} value={s.mensaje} onChange={(e) => set("mensaje", e.target.value)} />
+            <textarea id="cd-mensaje" maxLength={MAX.mensaje} rows={4} className={`${campo} py-3`} value={s.mensaje} onChange={(e) => set("mensaje", e.target.value)} />
           </div>
         </div>
       </fieldset>

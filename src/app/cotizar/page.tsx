@@ -6,9 +6,10 @@ import { DIRECCION, EMAIL, TELEFONO, TELEFONO_LEGIBLE } from "@/lib/contacto";
 import { whatsappUrl } from "@/lib/whatsapp";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/cotizar" },
   title: "Cotizar mi proyecto",
   description:
-    "Solicite la cotización de su proyecto en superficie sólida. Su distribuidor autorizado LYNX se la entrega en 48 horas.",
+    "Solicite la cotización de su proyecto en superficie sólida. Su distribuidor autorizado LYNX se la entrega en 48 horas y nuestro equipo fabrica e instala.",
 };
 
 const PASOS = [
@@ -19,7 +20,7 @@ const PASOS = [
 
 export default function Cotizar() {
   return (
-    <Contenedor className="pt-16 sm:pt-24">
+    <Contenedor className="inicio-pagina">
       <div className="grid gap-14 lg:grid-cols-[1fr_1.7fr]">
         <div>
           <h1 className="text-[clamp(2rem,5vw,4rem)] font-semibold leading-[1.02] tracking-[-0.025em]">

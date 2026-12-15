@@ -9,8 +9,8 @@ import Logo from "./Logo";
  */
 export default function Footer() {
   return (
-    <footer className="mt-24 bg-grafito text-alba rounded-tl-[4rem] sm:rounded-tl-[6rem]">
-      <div className="mx-auto max-w-sitio px-6 lg:px-10 pt-20 pb-28 sm:pb-16">
+    <footer className="mt-12 lg:mt-16 bg-grafito text-alba rounded-tl-[4rem] sm:rounded-tl-[6rem]">
+      <div className="mx-auto max-w-sitio px-6 lg:px-10 pt-14 lg:pt-16 pb-28 sm:pb-16">
         <div className="grid gap-12 lg:grid-cols-[1.3fr_2fr]">
           <div className="max-w-sm">
             <Logo className="h-7 w-auto text-blanco" />

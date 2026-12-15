@@ -6,6 +6,7 @@ import { Boton } from "@/components/Boton";
 import { DISTRIBUIDORES } from "@/data/distribuidores";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/distribuidores" },
   title: "Distribuidores",
   description:
     "Encuentre a su distribuidor autorizado LYNX o conviértase en uno. Cotización en 48 horas a través de nuestra red de distribuidores.",
@@ -34,8 +35,8 @@ const BENEFICIOS = [
 export default function Distribuidores() {
   return (
     <>
-      <Contenedor className="pt-16 sm:pt-24">
-        <div className="grid gap-12 lg:grid-cols-[1fr_1.3fr] lg:items-start">
+      <Contenedor className="inicio-pagina">
+        <div className="grid gap-10 lg:grid-cols-[1fr_1.3fr] lg:items-start">
           <div>
             <h1 className="text-[clamp(2.25rem,5vw,4.25rem)] font-semibold leading-[1.02] tracking-[-0.025em]">
               Encontrar un distribuidor
@@ -50,15 +51,15 @@ export default function Distribuidores() {
       </Contenedor>
 
       {/* Lista completa */}
-      <section aria-labelledby="red" className="mt-28">
+      <section aria-labelledby="red" className="seccion">
         <Contenedor>
           <div className="flex flex-wrap items-center gap-4">
             <TituloSeccion id="red">Red de distribuidores</TituloSeccion>
             {DISTRIBUIDORES.some((d) => d.ejemplo) && <Ejemplo />}
           </div>
-          <ul className="mt-10 border-t border-niebla">
+          <ul className="tras-titulo border-t border-niebla">
             {DISTRIBUIDORES.map((d) => (
-              <li key={d.id} className="grid gap-2 border-b border-niebla py-7 sm:grid-cols-[1fr_1.2fr_1fr] sm:gap-8">
+              <li key={d.id} className="grid gap-2 border-b border-niebla py-5 sm:grid-cols-[1fr_1.2fr_1fr] sm:gap-8">
                 <div>
                   <h3 className="font-display text-2xl font-medium">{d.nombre}</h3>
                   <p className="text-grafito-suave">{d.ciudad}</p>
@@ -76,9 +77,9 @@ export default function Distribuidores() {
       </section>
 
       {/* Ya soy distribuidor */}
-      <section aria-labelledby="ya-distribuidor" className="mt-28">
+      <section aria-labelledby="ya-distribuidor" className="seccion">
         <Contenedor>
-          <div className="grid gap-8 rounded-cove bg-bruma px-8 py-12 sm:px-14 lg:grid-cols-2 lg:items-center">
+          <div className="grid gap-8 rounded-cove bg-bruma px-8 py-10 sm:px-14 sm:py-12 lg:grid-cols-2 lg:items-center">
             <div>
               <h2 id="ya-distribuidor" className="text-[clamp(1.875rem,3.6vw,2.75rem)] font-semibold leading-[1.08] tracking-[-0.02em]">
                 ¿Ya es distribuidor LYNX?
@@ -95,9 +96,9 @@ export default function Distribuidores() {
       </section>
 
       {/* Sea distribuidor */}
-      <section id="sea-distribuidor" aria-labelledby="sea-distribuidor-titulo" className="mt-28 scroll-mt-24 bg-blanco py-24">
+      <section id="sea-distribuidor" aria-labelledby="sea-distribuidor-titulo" className="banda scroll-mt-24 bg-blanco">
         <Contenedor>
-          <div className="grid gap-14 lg:grid-cols-[1fr_1.2fr]">
+          <div className="grid gap-10 lg:grid-cols-[1fr_1.2fr] lg:gap-14">
             <div>
               <TituloSeccion
                 id="sea-distribuidor-titulo"
@@ -105,7 +106,7 @@ export default function Distribuidores() {
               >
                 Quiero ser distribuidor LYNX
               </TituloSeccion>
-              <ul className="mt-10 space-y-8">
+              <ul className="tras-titulo space-y-6">
                 {BENEFICIOS.map((b) => (
                   <li key={b.titulo} className="border-t-2 border-quirofano pt-4">
                     <h3 className="font-display text-xl font-medium">{b.titulo}</h3>

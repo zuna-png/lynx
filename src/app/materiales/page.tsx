@@ -5,6 +5,7 @@ import ExploradorColor from "@/components/ExploradorColor";
 import { CONTRACT, CUSTOM, MARCAS } from "@/data/materiales";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/materiales" },
   title: "Colores y marcas",
   description:
     "Línea Contract con colores siempre en existencia y línea Custom con más de 150 diseños para interior y exterior. Corian, HI-MACS, Krion, Gibraltar y Formica.",
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
 export default function Materiales() {
   return (
     <>
-      <Contenedor className="pt-16 sm:pt-24">
+      <Contenedor className="inicio-pagina">
         <h1 className="max-w-4xl text-[clamp(2.25rem,5vw,4.25rem)] font-semibold leading-[1.02] tracking-[-0.025em]">
           Colores y marcas
         </h1>
@@ -22,16 +23,16 @@ export default function Materiales() {
         </p>
       </Contenedor>
 
-      <section aria-labelledby="contract" className="mt-20">
+      <section aria-labelledby="contract" className="seccion">
         <Contenedor>
           <div className="flex flex-wrap items-center gap-4">
             <TituloSeccion id="contract" intro={CONTRACT.resumen}>{CONTRACT.titulo}</TituloSeccion>
           </div>
           {CONTRACT.ejemplo && <Ejemplo className="mt-6" />}
-          <ul className="mt-10 grid grid-cols-2 gap-6 sm:grid-cols-4 lg:grid-cols-7">
+          <ul className="tras-titulo grid grid-cols-2 gap-6 sm:grid-cols-4 lg:grid-cols-7">
             {CONTRACT.colores.map((c) => (
               <li key={c.nombre}>
-                <span className="block aspect-[3/4] rounded-[1.25rem] ring-1 ring-grafito/10" style={{ background: c.hex }} />
+                <span className="block aspect-[4/3] sm:aspect-[3/4] rounded-[1.25rem] ring-1 ring-grafito/10" style={{ background: c.hex }} />
                 <p className="mt-3 font-medium">{c.nombre}</p>
                 <p className="text-[15px] text-grafito-suave">En existencia</p>
               </li>
@@ -40,10 +41,10 @@ export default function Materiales() {
         </Contenedor>
       </section>
 
-      <section aria-labelledby="custom" className="mt-24">
+      <section aria-labelledby="custom" className="seccion">
         <Contenedor>
           <TituloSeccion id="custom" intro={CUSTOM.resumen}>{CUSTOM.titulo}</TituloSeccion>
-          <div className="mt-10">
+          <div className="tras-titulo">
             <ExploradorColor />
           </div>
           <p className="mt-6 text-grafito-suave max-w-[40rem]">
@@ -53,13 +54,13 @@ export default function Materiales() {
         </Contenedor>
       </section>
 
-      <section id="marcas" aria-labelledby="marcas-titulo" className="mt-24 scroll-mt-24">
+      <section id="marcas" aria-labelledby="marcas-titulo" className="seccion scroll-mt-24">
         <Contenedor>
           <TituloSeccion id="marcas-titulo">Marcas con las que trabajamos</TituloSeccion>
-          <FilaMarcas marcas={MARCAS} className="mt-10" />
-          <ul className="mt-10 border-t border-niebla">
+          <FilaMarcas marcas={MARCAS} className="tras-titulo" />
+          <ul className="mt-8 border-t border-niebla">
             {MARCAS.map((m) => (
-              <li key={m.nombre} className="grid gap-2 sm:grid-cols-[16rem_1fr] sm:gap-8 border-b border-niebla py-7">
+              <li key={m.nombre} className="grid gap-2 sm:grid-cols-[16rem_1fr] sm:gap-8 border-b border-niebla py-5">
                 <h3 className="font-display text-2xl sm:text-3xl font-medium tracking-[-0.015em]">{m.nombre}</h3>
                 <p className="text-grafito-suave max-w-xl sm:pt-1.5">{m.texto}</p>
               </li>

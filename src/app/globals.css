@@ -27,6 +27,22 @@
 }
 
 /* ---------------------------------------------------------------------------
+   Escala de espaciado vertical (única fuente de verdad).
+   .inicio-pagina  primer bloque de cada página
+   .seccion        entre secciones (y cierre)
+   .banda          sección de color: su relleno propio, margen reducido
+   .tras-banda     sección o cierre pegado a una banda (sin margen extra)
+   .tras-titulo    de título de sección a su contenido
+--------------------------------------------------------------------------- */
+@layer components {
+  .inicio-pagina { @apply pt-10 lg:pt-16; }
+  .seccion { @apply mt-16 lg:mt-24; }
+  .banda { @apply mt-12 lg:mt-16 py-14 lg:py-20; }
+  .tras-banda { @apply mt-12 lg:mt-16; }
+  .tras-titulo { @apply mt-8 lg:mt-10; }
+}
+
+/* ---------------------------------------------------------------------------
    Corte técnico del Hero: una sola línea continua, sin juntas.
    Es la única animación automática del sitio: la línea se traza,
    luego aparece el relleno y al final las cotas.
@@ -63,4 +79,9 @@
 @media (prefers-reduced-motion: reduce) {
   .corte-linea { animation: none; stroke-dashoffset: 0; }
   .corte-relleno, .corte-cota { animation: none; opacity: 1; }
+}
+
+/* Si la página termina en una banda de color, el pie va pegado a ella. */
+main:has(> .banda:last-child) + footer {
+  margin-top: 0;
 }

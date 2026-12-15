@@ -6,15 +6,16 @@ import { MEDIOS } from "@/data/medios";
 import { APLICACIONES } from "@/data/aplicaciones";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/aplicaciones" },
   title: "Aplicaciones",
   description:
-    "Superficie sólida para salud y bienestar, hoteles, restaurantes y cafeterías, residencial, corporativo y comercial.",
+    "Superficie sólida para salud y bienestar, hoteles, restaurantes, residencial, corporativo y comercial, donde la higiene, el tráfico o el diseño exigen más.",
 };
 
 export default function Aplicaciones() {
   return (
     <>
-      <Contenedor className="pt-16 sm:pt-24">
+      <Contenedor className="inicio-pagina">
         <h1 className="max-w-4xl text-[clamp(2.25rem,5vw,4.25rem)] font-semibold leading-[1.02] tracking-[-0.025em]">
           Aplicaciones ideales para una superficie sin juntas
         </h1>
@@ -22,7 +23,7 @@ export default function Aplicaciones() {
           Donde la higiene, el tráfico o el diseño exigen más que una cubierta convencional.
         </p>
 
-        <div className="mt-16 grid gap-x-8 gap-y-14 sm:grid-cols-2">
+        <div className="tras-titulo grid gap-x-8 gap-y-10 sm:grid-cols-2">
           {APLICACIONES.map((a) => (
             <Link key={a.slug} href={`/aplicaciones/${a.slug}`} className="group block">
               <div className="overflow-hidden rounded-[1.25rem]">

@@ -3,6 +3,7 @@
 
 import { DISTRIBUIDORES, ESTADOS } from "@/data/distribuidores";
 import { APLICACIONES } from "@/data/aplicaciones";
+import { largosExcedidos } from "@/lib/asesoria";
 
 export const OTRO_DISTRIBUIDOR = "otro";
 
@@ -25,6 +26,25 @@ export type SolicitudCotizacionDistribuidor = {
   sitio: string; // honeypot
 };
 
+/** Largo máximo por campo (compartido por formulario y servidor). */
+export const LIMITES_COTIZACION_DISTRIBUIDOR = {
+  distribuidorId: 60,
+  empresa: 120,
+  ejecutivo: 100,
+  email: 254,
+  telefono: 30,
+  proyecto: 150,
+  clienteFinal: 120,
+  ciudad: 80,
+  estado: 80,
+  aplicacion: 60,
+  m2: 20,
+  fechaRequerida: 10,
+  ligaPlanos: 500,
+  mensaje: 2000,
+  sitio: 200,
+} as const;
+
 export type ErroresCotizacionDistribuidor = Partial<Record<keyof SolicitudCotizacionDistribuidor, string>>;
 
 export function validarCotizacionDistribuidor(s: SolicitudCotizacionDistribuidor): ErroresCotizacionDistribuidor {
@@ -42,6 +62,8 @@ export function validarCotizacionDistribuidor(s: SolicitudCotizacionDistribuidor
   if (!APLICACIONES.some((a) => a.slug === s.aplicacion)) e.aplicacion = "Elija el sector.";
   if ((s.ligaPlanos ?? "").trim() && !/^https?:\/\/\S+$/i.test(s.ligaPlanos.trim()))
     e.ligaPlanos = "Pegue una liga completa, por ejemplo https://drive.google.com/…";
+  if ((s.fechaRequerida ?? "").trim() && !/^\d{4}-\d{2}-\d{2}$/.test(s.fechaRequerida.trim()))
+    e.fechaRequerida = "Escriba la fecha con el formato AAAA-MM-DD.";
   if (s.privacidad !== true) e.privacidad = "Necesitamos su autorización para contactarlo.";
-  return e;
+  return { ...e, ...largosExcedidos(s, LIMITES_COTIZACION_DISTRIBUIDOR) };
 }
