@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { Contenedor, CtaCierre, Ejemplo, TituloSeccion, btnPrimario, btnSecundario } from "@/components/ui";
+import { Contenedor, CtaCierre, Ejemplo, TituloSeccion } from "@/components/ui";
+import { Boton } from "@/components/Boton";
 import { Imagen } from "@/components/Imagen";
 import { VideoLoop } from "@/components/VideoLoop";
 import { MEDIOS } from "@/data/medios";
@@ -75,8 +75,8 @@ export default function Taller() {
             ))}
           </ul>
           <div className="mt-12 flex flex-wrap gap-3">
-            <Link href="/recursos#garantia" className={btnSecundario}>Términos de garantía</Link>
-            <Link href="/proyectos" className={btnPrimario}>Proyectos finalizados</Link>
+            <Boton href="/recursos#garantia" variante="secundario">Términos de garantía</Boton>
+            <Boton href="/proyectos" variante="secundario">Proyectos finalizados</Boton>
           </div>
         </Contenedor>
       </section>

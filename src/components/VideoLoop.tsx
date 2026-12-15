@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { Medio } from "@/data/medios";
+import { Boton } from "./Boton";
 import { Imagen, clasesMarco, type Proporcion, type Tono } from "./Imagen";
 
 export function VideoLoop({
@@ -62,16 +63,17 @@ export function VideoLoop({
       >
         <source src={medio.src} />
       </video>
-      <button
+      <Boton
         type="button"
+        variante="icono"
         onClick={alternar}
         aria-label={reproduciendo ? "Pausar video" : "Reproducir video"}
-        className="absolute bottom-3 right-3 flex h-11 w-11 items-center justify-center rounded-full bg-blanco/90 text-grafito hover:bg-blanco focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-quirofano"
+        className="absolute bottom-3 right-3 border-transparent bg-blanco/90 hover:border-transparent hover:bg-blanco"
       >
         <svg viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor" aria-hidden>
           {reproduciendo ? <path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" /> : <path d="M8 5v14l11-7z" />}
         </svg>
-      </button>
+      </Boton>
     </div>
   );
 }

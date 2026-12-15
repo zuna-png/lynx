@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { CTA_ASESORIA, CTA_COTIZAR, MENU } from "@/lib/navegacion";
+import { Boton } from "./Boton";
 import Logo from "./Logo";
 
 export default function Nav() {
@@ -36,26 +37,21 @@ export default function Nav() {
         </nav>
 
         <div className="flex items-center gap-3">
-          <Link
-            href={CTA_ASESORIA.href}
-            className="hidden lg:inline-flex items-center min-h-[44px] px-5 rounded-full border border-grafito/25 text-grafito text-[15px] font-medium hover:border-grafito transition-colors"
-          >
+          <Boton href={CTA_ASESORIA.href} variante="secundario" tamano="sm" className="hidden lg:inline-flex">
             {CTA_ASESORIA.label}
-          </Link>
-          <Link
-            href={CTA_COTIZAR.href}
-            className="inline-flex items-center min-h-[44px] px-4 sm:px-5 whitespace-nowrap rounded-full bg-quirofano text-blanco text-[15px] font-medium hover:bg-quirofano-oscuro transition-colors"
-          >
+          </Boton>
+          <Boton href={CTA_COTIZAR.href} tamano="sm">
             <span className="sm:hidden">Cotizar</span>
             <span className="hidden sm:inline">{CTA_COTIZAR.label}</span>
-          </Link>
-          <button
+          </Boton>
+          <Boton
             type="button"
+            variante="icono"
             onClick={() => setAbierto((v) => !v)}
             aria-expanded={abierto}
             aria-controls="menu-movil"
             aria-label={abierto ? "Cerrar menú" : "Abrir menú"}
-            className="lg:hidden inline-flex h-11 w-11 items-center justify-center rounded-full border border-niebla text-grafito"
+            className="lg:hidden"
           >
             <svg viewBox="0 0 20 20" className="h-5 w-5" aria-hidden>
               {abierto ? (
@@ -64,7 +60,7 @@ export default function Nav() {
                 <path d="M3 7h14M3 13h14" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
               )}
             </svg>
-          </button>
+          </Boton>
         </div>
       </div>
 

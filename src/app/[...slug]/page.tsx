@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { Boton } from "@/components/Boton";
 import { notFound } from "next/navigation";
 import { PAGINAS } from "@/lib/paginas";
 import { whatsappUrl } from "@/lib/whatsapp";
@@ -34,20 +34,16 @@ export default async function PaginaProvisional({ params }: Props) {
           Mientras tanto, escríbanos y le damos la información directamente.
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
-          <a
+          <Boton
             href={whatsappUrl(`Hola LYNX, quiero información sobre: ${pagina.titulo}.`)}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center min-h-[48px] px-6 rounded-full bg-quirofano text-blanco font-medium hover:bg-quirofano-oscuro transition-colors"
           >
             Escribir por WhatsApp
-          </a>
-          <Link
-            href="/"
-            className="inline-flex items-center min-h-[48px] px-6 rounded-full border border-grafito/25 font-medium hover:border-grafito transition-colors"
-          >
+          </Boton>
+          <Boton href="/" variante="secundario">
             Volver al inicio
-          </Link>
+          </Boton>
         </div>
       </div>
     </section>

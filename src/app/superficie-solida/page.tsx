@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import CortePieza from "@/components/CortePieza";
-import { Contenedor, CtaCierre, Ejemplo, TituloSeccion, btnSecundario } from "@/components/ui";
+import { Contenedor, CtaCierre, Ejemplo, TituloSeccion } from "@/components/ui";
+import { Boton } from "@/components/Boton";
 import { Imagen } from "@/components/Imagen";
 import { DATOS_TECNICOS } from "@/data/materiales";
 import { MEDIOS } from "@/data/medios";
@@ -145,7 +145,7 @@ export default function SuperficieSolida() {
               ))}
             </dl>
           </div>
-          <Link href="/materiales" className={`${btnSecundario} mt-12`}>Ver colores y marcas</Link>
+          <Boton href="/materiales" variante="secundario" className="mt-12">Ver colores y marcas</Boton>
         </Contenedor>
       </section>
 

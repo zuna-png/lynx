@@ -1,16 +1,13 @@
-import Link from "next/link";
 import { MEDIOS } from "@/data/medios";
 import { whatsappUrl } from "@/lib/whatsapp";
 import { Imagen } from "./Imagen";
-import { Contenedor, btnPrimario } from "./ui";
+import { Boton } from "./Boton";
+import { Contenedor } from "./ui";
 
 const GARANTIAS = [
   { titulo: "Cotización en 48 horas", texto: "A través del distribuidor autorizado." },
   { titulo: "Equipo de instalación propio", texto: "Garantía y control de la instalación en obra." },
 ];
-
-const BTN_CONTORNO =
-  "inline-flex items-center justify-center min-h-[52px] px-7 rounded-full border border-blanco/40 text-blanco font-medium hover:border-blanco transition-colors";
 
 export default function Hero() {
   return (
@@ -39,23 +36,16 @@ export default function Hero() {
             hoteles, restaurantes y cafeterías, residenciales, corporativos y comerciales.
           </p>
           <div className="mt-10 flex flex-wrap items-center gap-3">
-            <Link href="/cotizar" className={btnPrimario}>
-              Cotizar mi proyecto
-            </Link>
-            <Link href="/contacto" className={BTN_CONTORNO}>
+            <Boton href="/cotizar">Cotizar mi proyecto</Boton>
+            <Boton href="/contacto" variante="oscuro-secundario">
               Agendar asesoría
-            </Link>
-            <Link href="/proyectos" className={BTN_CONTORNO}>
+            </Boton>
+            <Boton href="/proyectos" variante="oscuro-secundario">
               Ver proyectos
-            </Link>
-            <a
-              href={whatsappUrl()}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center min-h-[44px] px-2 text-alba/85 underline underline-offset-4 decoration-alba/40 hover:text-blanco hover:decoration-blanco transition-colors font-medium"
-            >
+            </Boton>
+            <Boton href={whatsappUrl()} target="_blank" rel="noopener noreferrer" variante="oscuro-texto">
               Contactar por WhatsApp
-            </a>
+            </Boton>
           </div>
         </Contenedor>
       </section>

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { Contenedor, CtaCierre, Ejemplo, TituloSeccion, btnSecundario } from "@/components/ui";
+import { Contenedor, CtaCierre, Ejemplo, TituloSeccion } from "@/components/ui";
+import { Boton } from "@/components/Boton";
 import { Imagen } from "@/components/Imagen";
 import { medioPendiente } from "@/data/medios";
 import { CIFRAS } from "@/data/taller";
@@ -94,8 +94,8 @@ export default function Nosotros() {
             ))}
           </ul>
           <div className="mt-12 flex flex-wrap gap-3">
-            <Link href="/taller" className={btnSecundario}>Conocer el taller</Link>
-            <Link href="/distribuidores" className={btnSecundario}>Ver distribuidores</Link>
+            <Boton href="/taller" variante="secundario">Conocer el taller</Boton>
+            <Boton href="/distribuidores" variante="secundario">Ver distribuidores</Boton>
           </div>
         </Contenedor>
       </section>

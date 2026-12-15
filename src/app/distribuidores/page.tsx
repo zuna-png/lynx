@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Localizador from "@/components/Localizador";
 import FormularioDistribuidor from "@/components/FormularioDistribuidor";
-import Link from "next/link";
-import { Contenedor, Ejemplo, TituloSeccion, btnPrimario } from "@/components/ui";
+import { Contenedor, Ejemplo, TituloSeccion } from "@/components/ui";
+import { Boton } from "@/components/Boton";
 import { DISTRIBUIDORES } from "@/data/distribuidores";
 
 export const metadata: Metadata = {
@@ -88,7 +88,7 @@ export default function Distribuidores() {
               </p>
             </div>
             <div className="lg:justify-self-end">
-              <Link href="/cotizar/distribuidor" className={btnPrimario}>Soy distribuidor: solicitar cotización</Link>
+              <Boton href="/cotizar/distribuidor" className="w-full sm:w-auto !whitespace-normal text-center">Solicitar cotización como distribuidor</Boton>
             </div>
           </div>
         </Contenedor>

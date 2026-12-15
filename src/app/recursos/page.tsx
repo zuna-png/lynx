@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Boton } from "@/components/Boton";
 import { Contenedor, CtaCierre, Ejemplo, TituloSeccion } from "@/components/ui";
 import { DESCARGAS, FAQ, GARANTIA, MANTENIMIENTO } from "@/data/recursos";
 
@@ -39,9 +40,9 @@ export default function Recursos() {
         </p>
         <nav aria-label="En esta página" className="mt-10 flex flex-wrap gap-2">
           {SECCIONES.map((s) => (
-            <a key={s.href} href={s.href} className="min-h-[44px] inline-flex items-center px-5 rounded-full border border-niebla text-[15px] font-medium hover:border-grafito">
+            <Boton key={s.href} href={s.href} variante="secundario" tamano="sm">
               {s.label}
-            </a>
+            </Boton>
           ))}
         </nav>
       </Contenedor>
@@ -61,9 +62,9 @@ export default function Recursos() {
                   <p className="text-[15px] text-grafito-suave">{d.tipo}</p>
                 </div>
                 {d.archivo ? (
-                  <a href={d.archivo} download className="min-h-[44px] inline-flex items-center px-5 rounded-full bg-quirofano text-blanco text-[15px] font-medium hover:bg-quirofano-oscuro">
+                  <Boton href={d.archivo} download tamano="sm">
                     Descargar {d.tipo}
-                  </a>
+                  </Boton>
                 ) : (
                   <span className="min-h-[44px] inline-flex items-center px-5 rounded-full border border-dashed border-niebla text-[15px] text-grafito-suave">
                     Archivo pendiente

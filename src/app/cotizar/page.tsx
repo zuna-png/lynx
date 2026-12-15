@@ -22,7 +22,7 @@ export default function Cotizar() {
     <Contenedor className="pt-16 sm:pt-24">
       <div className="grid gap-14 lg:grid-cols-[1fr_1.7fr]">
         <div>
-          <h1 className="text-[clamp(2.25rem,5vw,4rem)] font-semibold leading-[1.02] tracking-[-0.025em]">
+          <h1 className="text-[clamp(2rem,5vw,4rem)] font-semibold leading-[1.02] tracking-[-0.025em]">
             Cotizar mi proyecto
           </h1>
           <p className="mt-6 text-lg text-grafito-suave max-w-[32rem]">

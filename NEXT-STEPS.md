@@ -21,7 +21,7 @@ Plan: `PLAN-TEXTOS-V2.md`. Decidido por el usuario: trato de **usted** en todo e
 - [x] Hero a sangre, tarjetas de sector con foto, galería de proyectos, video del proceso, logotipos de marcas, macros del material, bandas oscuras
 
 ### Datos nuevos que hacen falta del cliente
-- [ ] Cifras del Taller (+20 años, 1,200 m², 15 instaladores, 48 horas): el cliente reescribió esa línea en el .docx ("taller de postformado", "tiempo máximo para entrega de cotización") pero no dice explícitamente que sean reales. Si el usuario lo toma como confirmación: `ejemplo: false` en `CIFRAS` (`src/data/taller.ts:38`); afecta Taller y Nosotros
+- [x] Cifras del Taller (+20 años, 1,200 m², 15 instaladores, 48 horas): el usuario las dio por confirmadas con el docx (14-dic); `ejemplo: false` en `src/data/taller.ts`.
 - [ ] ID de usuario en Bitrix de la Dirección Comercial → variable `B24_DIRECCION_COMERCIAL_ID` (también en Vercel)
 - [ ] ID de usuario en Bitrix de cada distribuidor (`bitrixUserId` en `distribuidores.ts`); mientras falte, sus leads quedan con Dirección Comercial
 - [ ] ¿Usan un campo propio o etiqueta en Bitrix para separar cliente / distribuidor? (hoy se distingue por título y `SOURCE_DESCRIPTION`)

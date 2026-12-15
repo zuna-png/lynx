@@ -4,7 +4,8 @@ import CortePieza from "@/components/CortePieza";
 import { FilaMarcas } from "@/components/FilaMarcas";
 import { Imagen } from "@/components/Imagen";
 import { VideoLoop } from "@/components/VideoLoop";
-import { Contenedor, CtaCierre, Ejemplo, PreguntaDestacada, TarjetaProyecto, TituloSeccion, btnSecundario } from "@/components/ui";
+import { Contenedor, CtaCierre, Ejemplo, PreguntaDestacada, TarjetaProyecto, TituloSeccion } from "@/components/ui";
+import { Boton } from "@/components/Boton";
 import { MEDIOS } from "@/data/medios";
 import { APLICACIONES } from "@/data/aplicaciones";
 import { PROYECTOS } from "@/data/proyectos";
@@ -65,9 +66,9 @@ export default function Inicio() {
               </li>
             ))}
           </ul>
-          <Link href="/superficie-solida" className={`${btnSecundario} mt-12`}>
+          <Boton href="/superficie-solida" variante="secundario" className="mt-12">
             Conocer la superficie sólida
-          </Link>
+          </Boton>
         </Contenedor>
       </section>
 
@@ -110,7 +111,7 @@ export default function Inicio() {
         <Contenedor>
           <div className="flex flex-wrap items-end justify-between gap-6">
             <TituloSeccion id="proyectos">Proyectos</TituloSeccion>
-            <Link href="/proyectos" className={btnSecundario}>Ver todos los proyectos</Link>
+            <Boton href="/proyectos" variante="secundario">Ver todos los proyectos</Boton>
           </div>
           <div className="mt-10 grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
             {destacados.map((p) => (
@@ -143,12 +144,9 @@ export default function Inicio() {
               </li>
             ))}
           </ol>
-          <Link
-            href="/taller"
-            className="mt-10 inline-flex items-center justify-center min-h-[52px] px-7 rounded-full border border-blanco/40 text-blanco font-medium hover:border-blanco transition-colors"
-          >
+          <Boton href="/taller" variante="oscuro-secundario" className="mt-10">
             Conocer el taller
-          </Link>
+          </Boton>
         </Contenedor>
       </section>
 
@@ -187,7 +185,7 @@ export default function Inicio() {
           </div>
           <div className="mt-10 flex flex-wrap items-center justify-between gap-6 border-t border-niebla pt-8">
             <FilaMarcas marcas={MARCAS} />
-            <Link href="/materiales" className={btnSecundario}>Ver colores y marcas</Link>
+            <Boton href="/materiales" variante="secundario">Ver colores y marcas</Boton>
           </div>
         </Contenedor>
       </section>

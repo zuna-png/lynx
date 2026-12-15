@@ -1,9 +1,9 @@
 "use client";
 
-import Link from "next/link";
 import { useState } from "react";
 import { DISTRIBUIDORES, ESTADOS, SIN_DISTRIBUIDOR, distribuidorPorEstado } from "@/data/distribuidores";
-import { btnPrimario, Ejemplo } from "./ui";
+import { Boton } from "./Boton";
+import { Ejemplo } from "./ui";
 
 export default function Localizador() {
   const [estado, setEstado] = useState("");
@@ -37,7 +37,7 @@ export default function Localizador() {
               <div><dt className="text-grafito-suave">Correo</dt><dd className="font-medium break-all">{d.email}</dd></div>
               <div><dt className="text-grafito-suave">Dirección</dt><dd className="font-medium">{d.direccion}</dd></div>
             </dl>
-            <Link href={`/cotizar?distribuidor=${d.id}`} className={`${btnPrimario} mt-8`}>Cotizar mi proyecto con {d.nombre}</Link>
+            <Boton href={`/cotizar?distribuidor=${d.id}`} className="mt-8">Cotizar mi proyecto con {d.nombre}</Boton>
           </div>
         )}
         {estado && !d && (
@@ -46,7 +46,7 @@ export default function Localizador() {
             <p className="mt-2 text-grafito-suave max-w-[36rem]">
               Su proyecto lo atiende {SIN_DISTRIBUIDOR}. Solicite su cotización y lo contactamos.
             </p>
-            <Link href="/cotizar" className={`${btnPrimario} mt-6`}>Cotizar mi proyecto</Link>
+            <Boton href="/cotizar" className="mt-6">Cotizar mi proyecto</Boton>
           </div>
         )}
         {!estado && (

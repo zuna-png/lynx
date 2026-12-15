@@ -4,11 +4,7 @@ import type { Proyecto } from "@/data/proyectos";
 import { aplicacionPorSlug } from "@/data/aplicaciones";
 import { medioPendiente } from "@/data/medios";
 import { Imagen } from "./Imagen";
-
-/* Botones: primario (acento) y secundario (contorno). */
-const BASE = "inline-flex items-center justify-center min-h-[52px] px-7 rounded-full font-medium transition-colors";
-export const btnPrimario = `${BASE} bg-quirofano text-blanco hover:bg-quirofano-oscuro`;
-export const btnSecundario = `${BASE} border border-grafito/25 text-grafito hover:border-grafito`;
+import { Boton } from "./Boton";
 
 export function Contenedor({ children, className = "" }: { children: ReactNode; className?: string }) {
   return <div className={`mx-auto max-w-sitio px-6 lg:px-10 ${className}`}>{children}</div>;
@@ -80,9 +76,9 @@ export function PreguntaDestacada({
       <p className="font-display text-[clamp(1.5rem,3vw,2.25rem)] font-medium text-quirofano-oscuro">{pregunta}</p>
       <div>
         <p className="text-grafito-suave">{texto}</p>
-        <Link href={href} className={`${btnPrimario} mt-6`}>
+        <Boton href={href} className="mt-6">
           {cta}
-        </Link>
+        </Boton>
       </div>
     </div>
   );
@@ -109,12 +105,12 @@ export function CtaCierre({
             {texto && <p className="mt-4 text-lg text-blanco/80 max-w-[36rem]">{texto}</p>}
           </div>
           <div className="flex flex-wrap gap-3 lg:justify-end">
-            <Link href={uno.href} className={`${BASE} bg-blanco text-quirofano-oscuro hover:bg-bruma`}>
+            <Boton href={uno.href} variante="oscuro-primario">
               {uno.etiqueta}
-            </Link>
-            <Link href={dos.href} className={`${BASE} border border-blanco/40 text-blanco hover:border-blanco`}>
+            </Boton>
+            <Boton href={dos.href} variante="oscuro-secundario">
               {dos.etiqueta}
-            </Link>
+            </Boton>
           </div>
         </div>
       </Contenedor>

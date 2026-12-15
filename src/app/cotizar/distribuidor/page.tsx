@@ -18,9 +18,9 @@ const PUNTOS = [
 export default function CotizarDistribuidor() {
   return (
     <Contenedor className="pt-16 sm:pt-24">
-      <div className="grid gap-14 lg:grid-cols-[1fr_1.7fr]">
+      <div className="grid gap-14 lg:grid-cols-[1fr_1.7fr] [&>*]:min-w-0">
         <div>
-          <h1 className="text-[clamp(2.25rem,5vw,4rem)] font-semibold leading-[1.02] tracking-[-0.025em]">
+          <h1 className="text-[clamp(2rem,5vw,4rem)] font-semibold leading-[1.02] tracking-[-0.025em]">
             Cotización para distribuidores LYNX
           </h1>
           <p className="mt-6 text-lg text-grafito-suave max-w-[32rem]">

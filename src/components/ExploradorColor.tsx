@@ -2,12 +2,8 @@
 
 import { useMemo, useState } from "react";
 import { CATALOGO, MARCAS, TONOS, type ColorCatalogo, type Tono } from "@/data/materiales";
+import { Boton } from "./Boton";
 import { Ejemplo } from "./ui";
-
-const chip = (activo: boolean) =>
-  `min-h-[44px] px-4 rounded-full text-[15px] font-medium border transition-colors ${
-    activo ? "bg-grafito text-blanco border-grafito" : "border-niebla text-grafito hover:border-grafito"
-  }`;
 
 export default function ExploradorColor() {
   const [tono, setTono] = useState<Tono | "">("");
@@ -29,9 +25,9 @@ export default function ExploradorColor() {
 
       <div className="space-y-4">
         <div role="group" aria-label="Filtrar por tono" className="flex flex-wrap gap-2">
-          <button type="button" aria-pressed={!tono} onClick={() => setTono("")} className={chip(!tono)}>Todos los tonos</button>
+          <Boton type="button" variante="chip" aria-pressed={!tono} onClick={() => setTono("")}>Todos los tonos</Boton>
           {TONOS.map((t) => (
-            <button key={t} type="button" aria-pressed={tono === t} onClick={() => setTono(t)} className={chip(tono === t)}>{t}</button>
+            <Boton key={t} type="button" variante="chip" aria-pressed={tono === t} onClick={() => setTono(t)}>{t}</Boton>
           ))}
         </div>
         <div className="flex flex-wrap items-center gap-4">
@@ -46,7 +42,7 @@ export default function ExploradorColor() {
               {MARCAS.map((m) => <option key={m.nombre}>{m.nombre}</option>)}
             </select>
           </label>
-          <label className="flex items-center gap-2 text-[15px]">
+          <label className="flex min-h-[44px] items-center gap-2 text-[15px]">
             <input type="checkbox" checked={soloTermo} onChange={(e) => setSoloTermo(e.target.checked)} className="h-4 w-4 accent-quirofano" />
             Solo termoformables
           </label>
@@ -60,9 +56,9 @@ export default function ExploradorColor() {
       {visibles.length === 0 ? (
         <div className="mt-6 rounded-[1.25rem] bg-blanco p-8">
           <p className="font-medium">Ningún color cumple esos filtros.</p>
-          <button type="button" onClick={() => { setTono(""); setMarca(""); setSoloTermo(false); }} className="mt-2 text-quirofano underline underline-offset-2">
+          <Boton type="button" variante="texto" onClick={() => { setTono(""); setMarca(""); setSoloTermo(false); }} className="mt-2">
             Quitar filtros
-          </button>
+          </Boton>
         </div>
       ) : (
         <ul className="mt-6 grid grid-cols-3 gap-x-4 gap-y-7 sm:grid-cols-5 lg:grid-cols-8">

@@ -5,7 +5,7 @@ import { useState } from "react";
 import { ESTADOS } from "@/data/distribuidores";
 import { GIROS, validarDistribuidor, type ErroresDistribuidor, type SolicitudDistribuidor } from "@/lib/distribuidor";
 import { whatsappUrl } from "@/lib/whatsapp";
-import { btnPrimario } from "./ui";
+import { Boton } from "./Boton";
 
 const VACIA: SolicitudDistribuidor = {
   nombre: "", empresa: "", giro: "", email: "", telefono: "", estado: "", ciudad: "", mensaje: "", privacidad: false, sitio: "",
@@ -73,7 +73,7 @@ export default function FormularioDistribuidor() {
   );
 
   return (
-    <form onSubmit={enviar} noValidate className="relative rounded-cove bg-alba p-6 sm:p-10 self-start">
+    <form onSubmit={enviar} noValidate aria-busy={estado === "enviando"} className="relative rounded-cove bg-alba p-6 sm:p-10 self-start">
       <div aria-hidden className="absolute -left-[9999px]">
         <label>No llenar <input tabIndex={-1} autoComplete="off" value={s.sitio} onChange={(e) => set("sitio", e.target.value)} /></label>
       </div>
@@ -109,7 +109,7 @@ export default function FormularioDistribuidor() {
         </div>
       </div>
 
-      <label className="mt-6 flex items-start gap-3 text-[15px]">
+      <label className="mt-6 flex items-start gap-3 min-h-[44px] py-2 text-[15px]">
         <input id="d-privacidad" type="checkbox" checked={s.privacidad} onChange={(e) => set("privacidad", e.target.checked)} className="mt-1 h-4 w-4 accent-quirofano" {...a11y("privacidad")} />
         <span>
           Autorizo a LYNX a contactarme. Leí el <Link href="/aviso-de-privacidad" className="underline underline-offset-2">aviso de privacidad</Link>.
@@ -124,9 +124,11 @@ export default function FormularioDistribuidor() {
         </p>
       )}
 
-      <button type="submit" disabled={estado === "enviando"} className={`${btnPrimario} mt-8 w-full sm:w-auto disabled:opacity-60`}>
-        {estado === "enviando" ? "Enviando solicitud…" : "Enviar solicitud"}
-      </button>
+      <div className="mt-8 pb-16 sm:pb-0">
+        <Boton type="submit" disabled={estado === "enviando"} className="w-full sm:w-auto">
+          {estado === "enviando" ? "Enviando solicitud…" : "Enviar solicitud"}
+        </Boton>
+      </div>
     </form>
   );
 }

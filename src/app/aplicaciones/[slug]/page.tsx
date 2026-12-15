@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Contenedor, CtaCierre, TarjetaProyecto, TituloSeccion, btnPrimario, btnSecundario } from "@/components/ui";
+import { Contenedor, CtaCierre, TarjetaProyecto, TituloSeccion } from "@/components/ui";
+import { Boton } from "@/components/Boton";
 import { Imagen } from "@/components/Imagen";
 import { MEDIOS } from "@/data/medios";
 import { APLICACIONES, aplicacionPorSlug } from "@/data/aplicaciones";
@@ -40,12 +41,12 @@ export default async function AplicacionPagina({ params }: Props) {
           </h1>
           <p className="mt-6 max-w-[38rem] text-lg sm:text-xl text-grafito-suave">{a.intro}</p>
           <div className="mt-10 flex flex-wrap gap-3">
-            <Link href={`/contacto?aplicacion=${a.slug}`} className={btnPrimario}>
+            <Boton href={`/contacto?aplicacion=${a.slug}`}>
               Agendar asesoría
-            </Link>
-            <Link href={`/cotizar?aplicacion=${a.slug}`} className={btnSecundario}>
+            </Boton>
+            <Boton href={`/cotizar?aplicacion=${a.slug}`} variante="secundario">
               Cotizar mi proyecto
-            </Link>
+            </Boton>
           </div>
         </div>
 

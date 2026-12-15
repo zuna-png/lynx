@@ -61,7 +61,7 @@ En cada página de sector se reemplazan: titular, subtítulo, problema, los 4 "P
 
 ### Taller (`src/app/taller/page.tsx`, `src/data/taller.ts`)
 - Titular: "Del plano a la instalación, un proceso ejecutado íntegramente por nuestro equipo" + párrafo de atelier.
-- Cifras: "1,200 m² de taller de postformado" y "48 horas, tiempo máximo para entrega de cotización". Siguen con etiqueta "Ejemplo" hasta que el cliente confirme que son reales (el .docx las repite igual que nuestros ejemplos).
+- Cifras: "1,200 m² de taller de postformado" y "48 horas, tiempo máximo para entrega de cotización". Actualización 14-dic: el usuario las tomó como confirmadas por el docx; ya no llevan "Ejemplo".
 - "Así trabajamos": los 5 pasos con los textos nuevos (el paso 3 ahora explica termoformado y postformado).
 - "Garantizamos": 3 garantías con texto nuevo ("se corrige o rehace").
 - Enlaces nuevos: "Términos de garantía" (a Recursos, PDF pendiente) y "Proyectos finalizados".
@@ -121,5 +121,5 @@ Paleta, fuentes y radio `cove` se quedan; el cambio es de imagen, no de identida
 2. ~~Secciones del Inicio que el .docx no menciona.~~ **Decidido: se conservan**, ajustadas al tono.
 3. ~~Páginas que el .docx no incluye.~~ **Decidido: se conservan** y se ajustan términos (150 diseños, postformado, CTAs).
 4. ~~Solicitud del distribuidor.~~ **Decidido: Dirección Comercial.** Planos como liga en esta ronda (falta el ID de usuario en Bitrix).
-5. Cifras del Taller: **siguen como "Ejemplo"** hasta que el cliente las confirme.
+5. Cifras del Taller: **confirmadas** (decisión del usuario, 14-dic, con base en el docx); `ejemplo: false`.
 6. Fotos: esta ronda **sin descargas**; espacios con marcador neutro. Recuperar las del sitio actual queda en NEXT-STEPS.

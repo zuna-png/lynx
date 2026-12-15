@@ -5,6 +5,7 @@ import type { Proyecto } from "@/data/proyectos";
 import type { AplicacionSlug } from "@/data/aplicaciones";
 import Link from "next/link";
 import { Imagen } from "./Imagen";
+import { Boton } from "./Boton";
 import { Ejemplo } from "./ui";
 import { medioPendiente } from "@/data/medios";
 
@@ -18,27 +19,16 @@ export default function FiltroProyectos({ proyectos, opciones }: { proyectos: Pr
 
   const sector = new Map(opciones.map((o) => [o.slug, o.corto]));
 
-  const chip = (activo: boolean) =>
-    `min-h-[44px] px-5 rounded-full text-[15px] font-medium border transition-colors ${
-      activo ? "bg-grafito text-blanco border-grafito" : "border-niebla text-grafito hover:border-grafito"
-    }`;
-
   return (
     <>
       <div role="group" aria-label="Filtrar por aplicación" className="flex flex-wrap gap-2">
-        <button type="button" aria-pressed={filtro === "todos"} onClick={() => setFiltro("todos")} className={chip(filtro === "todos")}>
+        <Boton type="button" variante="chip" aria-pressed={filtro === "todos"} onClick={() => setFiltro("todos")}>
           Todos
-        </button>
+        </Boton>
         {opciones.map((o) => (
-          <button
-            key={o.slug}
-            type="button"
-            aria-pressed={filtro === o.slug}
-            onClick={() => setFiltro(o.slug)}
-            className={chip(filtro === o.slug)}
-          >
+          <Boton key={o.slug} type="button" variante="chip" aria-pressed={filtro === o.slug} onClick={() => setFiltro(o.slug)}>
             {o.corto}
-          </button>
+          </Boton>
         ))}
       </div>
 

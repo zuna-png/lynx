@@ -7,7 +7,8 @@ import { DISTRIBUIDORES, ESTADOS } from "@/data/distribuidores";
 import { ETAPAS, NECESIDADES, PERFILES, validar, type Errores, type SolicitudAsesoria } from "@/lib/asesoria";
 import { TIEMPO_COTIZACION } from "@/lib/contacto";
 import { whatsappUrl } from "@/lib/whatsapp";
-import { btnPrimario, Ejemplo } from "./ui";
+import { Boton } from "./Boton";
+import { Ejemplo } from "./ui";
 
 const VACIA: SolicitudAsesoria = {
   necesidad: "cotizacion", nombre: "", empresa: "", perfil: "", email: "", telefono: "", estado: "", aplicacion: "",
@@ -94,7 +95,7 @@ export default function FormularioAsesoria({ necesidadInicial = "cotizacion" }: 
           {atiende ? <><strong className="text-grafito font-medium">{atiende}</strong> lo contactará</> : "Lo contactaremos"}
           {" "}para revisar su proyecto. {TIEMPO_COTIZACION}.
         </p>
-        <Link href="/proyectos" className={`${btnPrimario} mt-8`}>Ver proyectos mientras tanto</Link>
+        <Boton href="/proyectos" variante="secundario" className="mt-8">Ver proyectos mientras tanto</Boton>
       </div>
     );
   }
@@ -102,7 +103,7 @@ export default function FormularioAsesoria({ necesidadInicial = "cotizacion" }: 
   const distribuidorEnZona = s.estado ? DISTRIBUIDORES.find((d) => d.estados.includes(s.estado)) : undefined;
 
   return (
-    <form onSubmit={enviar} noValidate className="relative rounded-cove bg-blanco p-6 sm:p-10">
+    <form onSubmit={enviar} noValidate aria-busy={estado === "enviando"} className="relative rounded-cove bg-blanco p-6 sm:p-10">
       {/* Honeypot */}
       <div aria-hidden className="absolute -left-[9999px]">
         <label>No llenar <input tabIndex={-1} autoComplete="off" value={s.sitio} onChange={(e) => set("sitio", e.target.value)} /></label>
@@ -230,7 +231,7 @@ export default function FormularioAsesoria({ necesidadInicial = "cotizacion" }: 
       </fieldset>
 
       <div className="mt-10">
-        <label className="flex items-start gap-3 text-[15px]">
+        <label className="flex items-start gap-3 min-h-[44px] py-2 text-[15px]">
           <input
             id="privacidad"
             type="checkbox"
@@ -254,9 +255,11 @@ export default function FormularioAsesoria({ necesidadInicial = "cotizacion" }: 
         </p>
       )}
 
-      <button type="submit" disabled={estado === "enviando"} className={`${btnPrimario} mt-8 w-full sm:w-auto disabled:opacity-60`}>
-        {estado === "enviando" ? "Enviando solicitud…" : s.necesidad === "cotizacion" ? "Solicitar cotización" : "Solicitar asesoría"}
-      </button>
+      <div className="mt-8 pb-16 sm:pb-0">
+        <Boton type="submit" disabled={estado === "enviando"} className="w-full sm:w-auto">
+          {estado === "enviando" ? "Enviando solicitud…" : s.necesidad === "cotizacion" ? "Solicitar cotización" : "Solicitar asesoría"}
+        </Boton>
+      </div>
     </form>
   );
 }
