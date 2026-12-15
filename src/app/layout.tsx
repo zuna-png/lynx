@@ -1,20 +1,21 @@
 import type { Metadata } from "next";
-import { Geologica, Instrument_Sans } from "next/font/google";
+import { Hanken_Grotesk, Mona_Sans } from "next/font/google";
 import "./globals.css";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import { EMAIL } from "@/lib/contacto";
 
-// Titulares: Geologica, geométrica con curvas pulidas.
-const display = Geologica({
+// Titulares: Mona Sans semiancha (wdth 112), técnica y refinada.
+const display = Mona_Sans({
   subsets: ["latin"],
   display: "swap",
+  axes: ["wdth"],
   variable: "--font-display",
 });
 
-// Texto: Instrument Sans, legible en párrafos técnicos.
-const body = Instrument_Sans({
+// Texto: Hanken Grotesk, legible en párrafos técnicos.
+const body = Hanken_Grotesk({
   subsets: ["latin"],
   display: "swap",
   variable: "--font-body",

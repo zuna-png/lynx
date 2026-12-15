@@ -33,5 +33,5 @@ Cuando una sección se construye con su propia ruta (por ejemplo `src/app/proyec
 
 - **Concepto "sin juntas":** el Hero muestra el corte de una cubierta en un solo trazo continuo (`CortePieza.tsx`). Es la única animación automática del sitio y respeta `prefers-reduced-motion`.
 - **Color:** Alba `#F1F3F4`, Blanco `#FFFFFF`, Grafito `#1F2428`, Niebla `#C5CDD2`, Quirófano `#0E5C66` (único acento, reservado para acciones) y Bruma `#D6E6E7`.
-- **Tipografía:** Geologica en titulares e Instrument Sans en texto.
+- **Tipografía:** Mona Sans semiancha (wdth 112) en titulares y Hanken Grotesk en texto.
 - **Radio de termoformado** (`rounded-cove`): solo en piezas grandes y en la unión con el pie de página.

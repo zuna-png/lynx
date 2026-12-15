@@ -14,6 +14,10 @@
   h1, h2, h3 {
     @apply font-display text-balance;
   }
+  /* Mona Sans semiancha en todos los titulares */
+  h1, h2, h3, .font-display {
+    font-variation-settings: "wdth" 112;
+  }
   :focus-visible {
     @apply outline outline-2 outline-offset-2 outline-quirofano;
   }

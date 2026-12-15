@@ -27,7 +27,7 @@ export default function Hero() {
         <Contenedor className="relative w-full pt-32 pb-12 sm:pb-16 text-blanco">
           <h1
             id="hero-titulo"
-            className="max-w-[48rem] text-[clamp(2.5rem,5.2vw,4.75rem)] font-semibold leading-[0.98] tracking-[-0.03em]"
+            className="max-w-[48rem] text-[clamp(2.5rem,5.2vw,4.75rem)] font-medium leading-[1] tracking-[-0.02em]"
           >
             Superficies perfectas. Diseño sin límites.
           </h1>
