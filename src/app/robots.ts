@@ -1,8 +1,11 @@
 import type { MetadataRoute } from "next";
 
-// Solo producción se indexa; los previews de Vercel quedan fuera de Google.
+// Solo el dominio real de producción se indexa; los previews y la URL vercel.app quedan fuera de Google.
 export default function robots(): MetadataRoute.Robots {
-  const produccion = process.env.VERCEL_ENV === "production";
+  const dominio = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+  const produccion =
+    process.env.VERCEL_ENV === "production" &&
+    (dominio === "lynxsurfaces.com" || dominio === "www.lynxsurfaces.com");
   return produccion
     ? { rules: { userAgent: "*", allow: "/" }, sitemap: "https://www.lynxsurfaces.com/sitemap.xml" }
     : { rules: { userAgent: "*", disallow: "/" } };
