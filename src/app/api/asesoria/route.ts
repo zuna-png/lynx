@@ -1,11 +1,11 @@
 import { NextResponse } from "next/server";
-import { leerCuerpo, rechazar, sinServicio } from "../_util";
+import { exigirTurnstile, leerCuerpo, rechazar, sinServicio } from "../_util";
 import { NECESIDADES, enrutar, validar, type SolicitudAsesoria } from "@/lib/asesoria";
 import { TIPO_SOLICITUD, bloqueMensaje, crearLeadBitrix, idDireccionComercial, limpiarLinea as L } from "@/lib/bitrix";
 import { aplicacionPorSlug } from "@/data/aplicaciones";
 
 // Crea un prospecto en Bitrix24 con el distribuidor asignado (enrutado al distribuidor).
-// TODO antes de producción: Cloudflare Turnstile + límite de envíos por IP.
+// TODO antes de producción: límite de envíos por IP.
 
 export async function POST(req: Request) {
   const rechazo = rechazar(req);
@@ -19,6 +19,8 @@ export async function POST(req: Request) {
 
   const errores = validar(s);
   if (Object.keys(errores).length) return NextResponse.json({ ok: false, errores }, { status: 422 });
+  const noPersona = await exigirTurnstile(req, body.turnstile);
+  if (noPersona) return noPersona;
   const sinWebhook = sinServicio();
   if (sinWebhook) return sinWebhook;
 

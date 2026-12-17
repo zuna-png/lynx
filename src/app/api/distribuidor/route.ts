@@ -1,10 +1,10 @@
 import { NextResponse } from "next/server";
-import { leerCuerpo, rechazar, sinServicio } from "../_util";
+import { exigirTurnstile, leerCuerpo, rechazar, sinServicio } from "../_util";
 import { TIPO_SOLICITUD, bloqueMensaje, crearLeadBitrix, idDireccionComercial, limpiarLinea as L } from "@/lib/bitrix";
 import { validarDistribuidor, type SolicitudDistribuidor } from "@/lib/distribuidor";
 
 // Solicitudes para ser distribuidor: van a la Dirección Comercial, no a un distribuidor.
-// TODO antes de producción: Cloudflare Turnstile + límite de envíos por IP.
+// TODO antes de producción: límite de envíos por IP.
 
 export async function POST(req: Request) {
   const rechazo = rechazar(req);
@@ -16,6 +16,8 @@ export async function POST(req: Request) {
 
   const errores = validarDistribuidor(s);
   if (Object.keys(errores).length) return NextResponse.json({ ok: false, errores }, { status: 422 });
+  const noPersona = await exigirTurnstile(req, body.turnstile);
+  if (noPersona) return noPersona;
   const sinWebhook = sinServicio();
   if (sinWebhook) return sinWebhook;
 

@@ -6,6 +6,7 @@ import { ESTADOS } from "@/data/distribuidores";
 import { GIROS, LIMITES_DISTRIBUIDOR as MAX, validarDistribuidor, type ErroresDistribuidor, type SolicitudDistribuidor } from "@/lib/distribuidor";
 import { whatsappUrl } from "@/lib/whatsapp";
 import { Boton } from "./Boton";
+import Turnstile from "./Turnstile";
 
 const VACIA: SolicitudDistribuidor = {
   nombre: "", empresa: "", giro: "", email: "", telefono: "", estado: "", ciudad: "", mensaje: "", privacidad: false, sitio: "",
@@ -20,6 +21,8 @@ export default function FormularioDistribuidor() {
   const [s, setS] = useState(VACIA);
   const [errores, setErrores] = useState<ErroresDistribuidor>({});
   const [estado, setEstado] = useState<"editando" | "enviando" | "enviado" | "error">("editando");
+  const [token, setToken] = useState("");
+  const [reinicio, setReinicio] = useState(0);
 
   const set = <K extends Clave>(k: K, v: SolicitudDistribuidor[K]) => {
     setS((p) => ({ ...p, [k]: v }));
@@ -42,9 +45,10 @@ export default function FormularioDistribuidor() {
     }
     setEstado("enviando");
     try {
-      const res = await fetch("/api/distribuidor", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(s) });
+      const res = await fetch("/api/distribuidor", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...s, turnstile: token }) });
       const json = await res.json();
       if (!json.ok) {
+        setReinicio((n) => n + 1);
         if (json.errores) setErrores(json.errores);
         setEstado("error");
         return;
@@ -116,6 +120,8 @@ export default function FormularioDistribuidor() {
         </span>
       </label>
       <MsgError k="privacidad" />
+
+      <Turnstile onToken={setToken} reinicio={reinicio} />
 
       {estado === "error" && (
         <p role="alert" className="mt-6 rounded-xl bg-red-50 px-4 py-3 text-[15px] text-red-800">

@@ -8,6 +8,7 @@ import { ETAPAS, LIMITES_ASESORIA as MAX, NECESIDADES, PERFILES, validar, type E
 import { TIEMPO_COTIZACION } from "@/lib/contacto";
 import { whatsappUrl } from "@/lib/whatsapp";
 import { Boton } from "./Boton";
+import Turnstile from "./Turnstile";
 import { Ejemplo } from "./ui";
 
 const VACIA: SolicitudAsesoria = {
@@ -35,6 +36,8 @@ export default function FormularioAsesoria({ necesidadInicial = "cotizacion" }: 
   const [s, setS] = useState<SolicitudAsesoria>({ ...VACIA, necesidad: necesidadInicial });
   const [errores, setErrores] = useState<Errores>({});
   const [estado, setEstado] = useState<"editando" | "enviando" | "enviado" | "error">("editando");
+  const [token, setToken] = useState("");
+  const [reinicio, setReinicio] = useState(0);
   const [atiende, setAtiende] = useState("");
   const [errorGeneral, setErrorGeneral] = useState("");
 
@@ -70,10 +73,11 @@ export default function FormularioAsesoria({ necesidadInicial = "cotizacion" }: 
       const res = await fetch("/api/asesoria", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(s),
+        body: JSON.stringify({ ...s, turnstile: token }),
       });
       const json = await res.json();
       if (!json.ok) {
+        setReinicio((n) => n + 1);
         if (json.errores) setErrores(json.errores);
         setErrorGeneral(json.error ?? "Revise los campos marcados.");
         setEstado("error");
@@ -248,6 +252,8 @@ export default function FormularioAsesoria({ necesidadInicial = "cotizacion" }: 
         </label>
         {errores.privacidad && <p id="privacidad-error" className="mt-1.5 text-[14px] text-red-700">{errores.privacidad}</p>}
       </div>
+
+      <Turnstile onToken={setToken} reinicio={reinicio} />
 
       {estado === "error" && errorGeneral && (
         <p role="alert" className="mt-6 rounded-xl bg-red-50 px-4 py-3 text-[15px] text-red-800">

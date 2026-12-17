@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { webhookFaltanteEnProduccion } from "@/lib/bitrix";
+import { verificarTurnstile } from "@/lib/turnstile";
 
 // Comprobaciones comunes de las rutas de formularios (no es una ruta).
 
@@ -67,4 +68,14 @@ export function sinServicio(): NextResponse | null {
   if (!webhookFaltanteEnProduccion()) return null;
   console.error("[api] B24_WEBHOOK_URL no configurado en producción; solicitud rechazada con 503");
   return err("En este momento no podemos recibir su solicitud. Por favor escríbanos por WhatsApp.", 503);
+}
+
+/** Verifica Turnstile: devuelve 403 (token inválido), 503 (sin secreto en producción) o null si puede continuar. */
+export async function exigirTurnstile(req: Request, token: unknown): Promise<NextResponse | null> {
+  const ip = (req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || req.headers.get("x-real-ip");
+  const r = await verificarTurnstile(typeof token === "string" ? token : "", ip);
+  if (r === "ok") return null;
+  if (r === "sin-servicio")
+    return err("En este momento no podemos recibir su solicitud. Por favor escríbanos por WhatsApp.", 503);
+  return err("No pudimos confirmar que la solicitud la envía una persona. Recargue la página e intente de nuevo.", 403);
 }

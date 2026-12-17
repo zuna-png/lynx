@@ -13,6 +13,7 @@ import {
 } from "@/lib/cotizacion-distribuidor";
 import { whatsappUrl } from "@/lib/whatsapp";
 import { Boton } from "./Boton";
+import Turnstile from "./Turnstile";
 import { Ejemplo } from "./ui";
 
 const VACIA: SolicitudCotizacionDistribuidor = {
@@ -30,6 +31,8 @@ export default function FormularioCotizacionDistribuidor() {
   const [s, setS] = useState(VACIA);
   const [errores, setErrores] = useState<ErroresCotizacionDistribuidor>({});
   const [estado, setEstado] = useState<"editando" | "enviando" | "enviado" | "error">("editando");
+  const [token, setToken] = useState("");
+  const [reinicio, setReinicio] = useState(0);
   const [errorGeneral, setErrorGeneral] = useState("");
 
   const set = <K extends Clave>(k: K, v: SolicitudCotizacionDistribuidor[K]) => {
@@ -56,10 +59,11 @@ export default function FormularioCotizacionDistribuidor() {
       const res = await fetch("/api/cotizacion-distribuidor", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(s),
+        body: JSON.stringify({ ...s, turnstile: token }),
       });
       const json = await res.json();
       if (!json.ok) {
+        setReinicio((n) => n + 1);
         if (json.errores) setErrores(json.errores);
         setErrorGeneral(json.error ?? "Revise los campos marcados.");
         setEstado("error");
@@ -175,6 +179,8 @@ export default function FormularioCotizacionDistribuidor() {
         </label>
         <MsgError k="privacidad" />
       </div>
+
+      <Turnstile onToken={setToken} reinicio={reinicio} />
 
       {estado === "error" && errorGeneral && (
         <p role="alert" className="mt-6 rounded-xl bg-red-50 px-4 py-3 text-[15px] text-red-800">

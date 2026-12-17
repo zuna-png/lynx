@@ -14,7 +14,8 @@ const REDIRECCIONES = [
 // Encabezados de seguridad. La CSP va en modo Report-Only primero (no bloquea nada).
 const CSP = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline'",
+  "script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com",
+  "frame-src https://challenges.cloudflare.com",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
   "font-src 'self'",

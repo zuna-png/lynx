@@ -69,7 +69,8 @@ Los archivos van en `public/medios/` y se dan de alta en `src/data/medios.ts` (c
 **Contenido de ejemplo:** todo dato inventado lleva `ejemplo: true` y se ve en pantalla con la etiqueta **Ejemplo**. Las fotos faltantes aparecen como "Foto pendiente: …" y describen qué foto se necesita. **No lanzar mientras se vea alguna de las dos.** Los proyectos de ejemplo no entran al sitemap.
 
 ### Pendiente técnico de Fase 1
-- [ ] Cloudflare Turnstile y límite de envíos por IP en `/api/asesoria` (hoy solo hay honeypot)
+- [x] Cloudflare Turnstile en las 3 APIs de formularios (L20a, código listo; probado con claves de prueba de Cloudflare)
+- [ ] Límite de envíos por IP en las APIs de formularios
 - [ ] Correo de respaldo de cada solicitud (Resend), por si Bitrix falla
 - [ ] Configurar `B24_WEBHOOK_URL` en Vercel (webhook con permiso CRM)
 
@@ -152,7 +153,9 @@ Hecho: escala de espacios (`.seccion`, `.banda`, etc. en `globals.css`), marcado
 Pendientes:
 - [ ] Aviso de privacidad definitivo: razón social, RFC, domicilio legal, responsable de datos, proveedor de CRM y revisión legal; luego quitar noindex y añadirlo al sitemap.
 - [ ] Activar la CSP en modo bloqueo cuando no haya violaciones (añadir dominios si entra analítica, con consentimiento).
-- [ ] Turnstile y límite de envíos por IP (requiere cuenta de Cloudflare) antes de poner `B24_WEBHOOK_URL`.
+- [ ] Turnstile en producción: crear el widget en Cloudflare (dominios lynxsurfaces.com, www y el de Vercel de vista previa), poner `NEXT_PUBLIC_TURNSTILE_SITE_KEY` y `TURNSTILE_SECRET_KEY` en Vercel (Production y Preview) y volver a desplegar; sin el secreto, producción responde 503. Probar un envío real de cada formulario.
+- [ ] Límite de envíos por IP antes de poner `B24_WEBHOOK_URL`.
+- [ ] Mejoras menores de Turnstile: limpiar el token al reiniciar el widget, avisos de consola al desmontar tras un envío exitoso, y que FormularioDistribuidor muestre `json.error`.
 - [ ] Decisiones del usuario: enlace de WhatsApp del Hero vs. flotante; 2ª pregunta destacada de la portada; cifras en Nosotros; Materiales/Recursos en el menú; ocultar Recursos sin descargas.
 - [ ] OK del cliente para 5 recortes de sus textos (cierre de sectores, intro de Taller, intro de Distribuidores, beneficio de distribuidor, intro de Propiedades) y versión corta del párrafo del Hero para móvil.
 - [ ] Verificación real de distribuidores en `/cotizar/distribuidor` (código o enlace firmado): decisión del usuario.
