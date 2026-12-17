@@ -1,6 +1,6 @@
 # LYNX web: siguientes pasos
 
-Última actualización: 2026-12-14
+Última actualización: 2026-12-17
 
 Referencias: `PLAN.md` (planeación completa) · `../files/contexto-LYNX.md` (marca) · `README.md` (dónde se cambia cada dato)
 
@@ -14,7 +14,8 @@ Plan: `PLAN-TEXTOS-V2.md`. Decidido por el usuario: trato de **usted** en todo e
 - [x] CTA "Cotizar mi proyecto" (`/cotizar`) que enruta al distribuidor; "canal protegido" fuera de textos para cliente final
 - [x] Solicitud de distribuidor separada (`/cotizar/distribuidor`), marcada distinto en Bitrix (`SOURCE_DESCRIPTION` "Web: cliente final" / "Web: distribuidor" / "Web: alta de distribuidor")
 - [x] Sistema de imagen: `public/medios/`, registro `src/data/medios.ts`, componentes `Imagen` y `VideoLoop` con marcador neutro
-- [ ] `VideoLoop` necesita la prop `llenar` (como `Imagen`) cuando llegue el video del Hero (`MEDIOS.heroVideo`); hoy el Hero solo usa `Imagen`
+- [x] `VideoLoop` acepta `llenar`, `prioridad` y `sizes` (como `Imagen`) para el video del Hero (`MEDIOS.heroVideo`) (2026-12-17)
+- [ ] Al cargar el video del Hero (L64): el velo del Hero (`div` absoluto después del medio) queda encima del botón de pausa de `VideoLoop`; resolver con `pointer-events-none` en el velo o `z-10` en el botón, y revisar que el botón no choque con los botones del Hero en móvil
 - [ ] Miniaturas por pieza en las páginas de sector (cuando haya fotos)
 - [ ] Recursos muestra "Archivo pendiente" en 12 descargas (convención de fase 2): **no lanzar** mientras se vea; se quita sola al subir los PDF a `public/descargas/`
 - [ ] Hero: el .docx pide "Agendar asesoría – Ver proyectos – Contactar por WhatsApp" y la nota en rojo sugiere **agregar** "Cotizar mi proyecto". Hoy falta "Agendar asesoría" en el Hero; propuesta: Cotizar (primario) + Agendar + Ver proyectos + WhatsApp (pendiente del OK del usuario)

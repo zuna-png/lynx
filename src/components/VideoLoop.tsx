@@ -11,12 +11,18 @@ export function VideoLoop({
   tono = "claro",
   redondeo = true,
   className = "",
+  llenar = false,
+  prioridad = false,
+  sizes,
 }: {
   medio: Medio;
   proporcion?: Proporcion;
   tono?: Tono;
   redondeo?: boolean;
   className?: string;
+  llenar?: boolean;
+  prioridad?: boolean;
+  sizes?: string;
 }) {
   const ref = useRef<HTMLVideoElement>(null);
   const [reproduciendo, setReproduciendo] = useState(false);
@@ -35,7 +41,18 @@ export function VideoLoop({
 
   if (!medio.src) {
     const base = medio.poster ? { ...medio, src: medio.poster } : medio;
-    return <Imagen medio={base} proporcion={proporcion} tono={tono} redondeo={redondeo} className={className} />;
+    return (
+      <Imagen
+        medio={base}
+        proporcion={proporcion}
+        tono={tono}
+        redondeo={redondeo}
+        className={className}
+        llenar={llenar}
+        prioridad={prioridad}
+        {...(sizes ? { sizes } : {})}
+      />
+    );
   }
 
   function alternar() {
@@ -50,13 +67,13 @@ export function VideoLoop({
   }
 
   return (
-    <div className={clasesMarco(proporcion, false, redondeo, className)}>
+    <div className={clasesMarco(proporcion, llenar, redondeo, className)}>
       <video
         ref={ref}
         muted
         loop
         playsInline
-        preload="metadata"
+        preload={prioridad ? "auto" : "metadata"}
         poster={medio.poster}
         aria-label={medio.alt}
         className="absolute inset-0 h-full w-full object-cover"
