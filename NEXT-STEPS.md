@@ -113,7 +113,9 @@ Los archivos van en `public/medios/` y se dan de alta en `src/data/medios.ts` (c
 - [ ] Cambio de DNS en Cloudflare (**solo `@` y `www`**; no tocar `cotizador.` ni los MX de Rackspace)
 
 ## 🧹 Técnicos menores
-- [ ] Configurar ESLint (`npm run lint` hoy no tiene configuración)
+- [x] Configurar ESLint: ESLint 9 con `eslint.config.mjs` (next/core-web-vitals y next/typescript), script `"lint": "eslint ."`; 0 errores. `next build` ahora corre el lint: un error de lint rompe el build (2026-12-17)
+- [ ] Warning de lint en `postcss.config.mjs` (`import/no-anonymous-default-export`): inofensivo, corregir cuando se toque ese archivo
+- [ ] `npm audit`: 2 vulnerabilidades en un `postcss` anidado dentro de `next`; solo se corrigen con Next 16. Revisar al planear la subida a Next 16 (también retira `next lint`, ya no usado)
 - [ ] Añadir `apple-icon.png` (Safari e iOS lo piden y hoy da 404)
 - [ ] Imagen Open Graph para compartir en redes
 - [ ] Sustituir el logotipo provisional cuando llegue el vector
